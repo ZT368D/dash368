@@ -48,7 +48,6 @@
                     </LinearLayout>
                 </com.google.android.material.card.MaterialCardView>
 
-                <!-- 368D home: wordmark and status, the dash with the three own screens, today, shortcuts, the bike. -->
                 <LinearLayout android:id="@+id/dash_card" android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:padding="0dp">
 
                     <androidx.constraintlayout.widget.ConstraintLayout android:layout_width="match_parent" android:layout_height="wrap_content">
@@ -56,23 +55,31 @@
                         <ImageView android:id="@+id/dash_card_preview" android:layout_width="0dp" android:layout_height="0dp" android:background="#000000" android:contentDescription="@string/home_dash_title" android:scaleType="fitCenter" app:layout_constraintDimensionRatio="800:416" app:layout_constraintEnd_toEndOf="parent" app:layout_constraintStart_toStartOf="parent" app:layout_constraintTop_toTopOf="parent"/>
                     </androidx.constraintlayout.widget.ConstraintLayout>
 
-                    <LinearLayout android:id="@+id/my368_row" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="10dp" android:baselineAligned="false" android:orientation="horizontal"><com.google.android.material.button.MaterialButton android:id="@+id/btn_screen1" style="@style/Widget.OpenCfMoto.Segment" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:minHeight="52dp" android:textSize="15sp"/><com.google.android.material.button.MaterialButton android:id="@+id/btn_screen2" style="@style/Widget.OpenCfMoto.Segment" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:layout_marginStart="8dp" android:minHeight="52dp" android:textSize="15sp"/><com.google.android.material.button.MaterialButton android:id="@+id/btn_screen3" style="@style/Widget.OpenCfMoto.Segment" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:layout_marginStart="8dp" android:minHeight="52dp" android:textSize="15sp"/></LinearLayout><com.google.android.material.button.MaterialButton android:id="@+id/btn_my368" style="@style/Widget.OpenCfMoto.Segment" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="8dp" android:minHeight="52dp" android:text="@string/my368_edit" android:textSize="16sp" android:textColor="?attr/rsOnAccent" app:backgroundTint="?attr/rsAccent"/>
-                <TextView android:id="@+id/dash_card_sub" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="10dp" android:layout_marginHorizontal="4dp" android:maxLines="2" android:fontFamily="@font/archivo_regular" android:textColor="@color/text_secondary" android:textSize="13sp"/>
+                    <LinearLayout android:id="@+id/my368_row" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="10dp" android:baselineAligned="false" android:orientation="horizontal"><com.google.android.material.button.MaterialButton android:id="@+id/btn_full_map" style="@style/Widget.OpenCfMoto.Segment" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:minHeight="56dp" android:text="@string/my368_full_map" android:textSize="14sp" android:paddingStart="4dp" android:paddingEnd="4dp"/><com.google.android.material.button.MaterialButton android:id="@+id/btn_screen1" style="@style/Widget.OpenCfMoto.Segment" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:minHeight="56dp" android:textSize="14sp" android:paddingStart="4dp" android:paddingEnd="4dp" android:layout_marginStart="6dp"/><com.google.android.material.button.MaterialButton android:id="@+id/btn_screen2" style="@style/Widget.OpenCfMoto.Segment" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:layout_marginStart="6dp" android:minHeight="56dp" android:textSize="14sp" android:paddingStart="4dp" android:paddingEnd="4dp"/><com.google.android.material.button.MaterialButton android:id="@+id/btn_screen3" style="@style/Widget.OpenCfMoto.Segment" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:layout_marginStart="6dp" android:minHeight="56dp" android:textSize="14sp" android:paddingStart="4dp" android:paddingEnd="4dp"/></LinearLayout><com.google.android.material.button.MaterialButton android:id="@+id/btn_my368" style="@style/Widget.OpenCfMoto.Segment" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="8dp" android:minHeight="48dp" android:text="@string/my368_edit" android:textSize="15sp" android:textColor="?attr/rsAccent"/>
+                </LinearLayout>
 
-                    <!-- Kept for the code that sets it; the style name is part of the line above. -->
-                    <TextView android:id="@+id/dash_card_style_name" android:layout_width="0dp" android:layout_height="0dp" android:visibility="gone"/>
+                <com.google.android.material.card.MaterialCardView android:id="@+id/log_panel" style="@style/Card.OpenCfMoto.Log" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="10dp" android:minHeight="220dp" android:visibility="gone">
 
-                    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="10dp" android:baselineAligned="false" android:orientation="horizontal">
+                    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical">
 
-                        <com.google.android.material.button.MaterialButton android:id="@+id/dash_card_options" style="@style/Widget.OpenCfMoto.Segment" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_marginEnd="5dp" android:layout_weight="1" android:minHeight="44dp" android:text="@string/home_dash_style" android:textSize="15sp"/>
+                        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:gravity="center_vertical" android:orientation="horizontal">
 
-                        <com.google.android.material.button.MaterialButton android:id="@+id/btn_hud_view" style="@style/Widget.OpenCfMoto.Segment" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_marginStart="5dp" android:layout_weight="1" android:minHeight="44dp" android:text="@string/cuadro_title" android:textSize="15sp"/>
+                            <TextView android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:letterSpacing="0.08" android:text="@string/main_diagnostics" android:textAllCaps="true" android:textColor="@color/text_secondary" android:textSize="12sp"/>
+
+                            <com.google.android.material.button.MaterialButton android:id="@+id/btn_share_log" style="@style/Widget.OpenCfMoto.Button.Text" android:layout_width="wrap_content" android:layout_height="wrap_content" android:minWidth="0dp" android:text="@string/main_share"/>
+
+                            <com.google.android.material.button.MaterialButton android:id="@+id/btn_clear" style="@style/Widget.OpenCfMoto.Button.Text" android:layout_width="wrap_content" android:layout_height="wrap_content" android:minWidth="0dp" android:text="@string/main_clear"/>
+                        </LinearLayout>
+
+                        <ScrollView android:id="@+id/log_scroll" android:layout_width="match_parent" android:layout_height="220dp" android:layout_marginTop="4dp" android:background="?attr/rsGround" android:fillViewport="true" android:nestedScrollingEnabled="true" android:padding="8dp">
+
+                            <TextView android:id="@+id/log_view" android:layout_width="match_parent" android:layout_height="wrap_content" android:contentDescription="@string/main_logs" android:fontFamily="monospace" android:textColor="#9CDCFE" android:textIsSelectable="true" android:textSize="11sp"/>
+                        </ScrollView>
                     </LinearLayout>
-
-                    </LinearLayout>
-
-                <!-- Today's three numbers (live speed takes the place of the top speed while projecting). -->
-                <LinearLayout android:id="@+id/status_card" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="12dp" android:baselineAligned="false" android:gravity="bottom" android:orientation="horizontal" android:paddingVertical="4dp">
+                </com.google.android.material.card.MaterialCardView>
+            <LinearLayout android:id="@+id/go_card" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="28dp" android:orientation="vertical">
+<com.google.android.material.button.MaterialButton android:id="@+id/btn_go_search" style="@style/Widget.OpenCfMoto.Segment" android:layout_width="match_parent" android:layout_height="wrap_content" android:gravity="start|center_vertical" android:minHeight="60dp" android:paddingStart="18dp" android:text="@string/go_where" android:textSize="17sp" app:icon="@drawable/ic_place" app:iconPadding="12dp"/>
+<LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="8dp" android:baselineAligned="false" android:orientation="horizontal"><com.google.android.material.button.MaterialButton android:id="@+id/btn_go_home" style="@style/Widget.OpenCfMoto.Segment" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:minHeight="56dp" android:text="@string/dest_home" android:textSize="15sp"/><com.google.android.material.button.MaterialButton android:id="@+id/btn_go_work" style="@style/Widget.OpenCfMoto.Segment" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:layout_marginStart="8dp" android:minHeight="56dp" android:text="@string/dest_work" android:textSize="15sp"/></LinearLayout></LinearLayout><LinearLayout android:id="@+id/legacy_home" android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:visibility="gone"><LinearLayout android:id="@+id/status_card" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="12dp" android:baselineAligned="false" android:gravity="bottom" android:orientation="horizontal" android:paddingVertical="4dp">
 
                     <LinearLayout android:id="@+id/stat_speed_box" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1.3" android:orientation="vertical" android:visibility="gone">
 
@@ -108,7 +115,6 @@
                     </LinearLayout>
                 </LinearLayout>
 
-                <!-- Four quick accesses: Key, Park, Group and what Connect shows (Android Auto / map). Built by MainActivity.setupQuickRow(). -->
                 <LinearLayout android:id="@+id/quick_row" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="12dp" android:baselineAligned="false" android:orientation="horizontal"/>
 
                 <FrameLayout android:id="@+id/hero_card" android:layout_width="match_parent" android:layout_height="132dp" android:background="@drawable/bg_ride_card_dash" android:layout_marginTop="14dp">
@@ -126,15 +132,11 @@
                     <!-- Status pill: the dot (green projecting, amber working, grey idle) or a spinner, and the state. -->
                     <TextView android:id="@+id/hero_name" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="0dp" android:ellipsize="end" android:fontFamily="@font/archivo_black" android:maxLines="1" android:textColor="@color/text_primary" android:textSize="24sp" tools:text="125X"/>
 
-                    <TextView android:id="@+id/bike_view" android:layout_width="match_parent" android:layout_height="wrap_content" android:ellipsize="end" android:fontFamily="@font/archivo_medium" android:maxLines="2" android:text="@string/main_no_bike_paired_yet" android:textColor="#E6F1F4EC" android:textSize="14sp"/>
-
                     <TextView android:id="@+id/hero_sub" android:layout_width="wrap_content" android:layout_height="wrap_content" android:visibility="gone" android:textSize="13sp"/>
                 </LinearLayout>
             </FrameLayout>
 
-            <!-- Android Auto's head unit server isn't running (RideScreen AA v2). -->
-                <!-- Connected: what you use while riding. Tiles are filled in by MainActivity.setupHomeTiles(). -->
-                <LinearLayout android:id="@+id/live_section" android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:visibility="gone">
+            <LinearLayout android:id="@+id/live_section" android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:visibility="gone">
 
                     <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="12dp" android:baselineAligned="false" android:orientation="horizontal">
 
@@ -156,7 +158,6 @@
                     </HorizontalScrollView>
                 </LinearLayout>
 
-                <!-- Parked: where the bike is, with the photo (RideScreen AA v2.2 card). -->
                 <LinearLayout android:id="@+id/btn_parked" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="12dp" android:background="@drawable/bg_stat_tile" android:clickable="true" android:focusable="true" android:foreground="?attr/selectableItemBackground" android:gravity="center_vertical" android:orientation="horizontal" android:padding="14dp" android:visibility="gone">
 
                     <ImageView android:id="@+id/parked_thumb" android:layout_width="76dp" android:layout_height="76dp" android:background="?attr/rsSurfaceHigh" android:contentDescription="@null" android:scaleType="centerCrop"/>
@@ -176,7 +177,6 @@
                     </LinearLayout>
                 </LinearLayout>
 
-                <!-- Six shortcuts, each with a live detail line (both states). 2.6: hidden, they live in the tabs. -->
                 <LinearLayout android:visibility="gone" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="12dp" android:baselineAligned="false" android:orientation="horizontal">
 
                     <LinearLayout android:id="@+id/btn_trips_list" style="@style/HomeTile" android:layout_marginEnd="5dp"/>
@@ -201,7 +201,6 @@
                     <com.google.android.material.button.MaterialButton android:id="@+id/btn_setup" android:visibility="gone" style="@style/HomeMore" android:text="@string/home_settings_short"/>
                 </LinearLayout>
 
-                <!-- Hidden since v2.2 (kept for code refs): Stop merged into Connect; logs/tips live in Help. -->
                 <com.google.android.material.button.MaterialButton android:id="@+id/btn_aa_stop" android:layout_width="0dp" android:layout_height="0dp" android:text="@string/main_stop" android:visibility="gone"/>
 
                 <com.google.android.material.button.MaterialButton android:id="@+id/btn_toggle_log" android:layout_width="0dp" android:layout_height="0dp" android:text="@string/main_logs" android:visibility="gone"/>
@@ -224,31 +223,25 @@
                     </LinearLayout>
                 </com.google.android.material.card.MaterialCardView>
 
-                <com.google.android.material.card.MaterialCardView android:id="@+id/log_panel" style="@style/Card.OpenCfMoto.Log" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="10dp" android:minHeight="220dp" android:visibility="gone">
+                <TextView android:id="@+id/dash_card_sub" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="10dp" android:layout_marginHorizontal="4dp" android:maxLines="2" android:fontFamily="@font/archivo_regular" android:textColor="@color/text_secondary" android:textSize="13sp"/>
 
-                    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical">
+                    <TextView android:id="@+id/dash_card_style_name" android:layout_width="0dp" android:layout_height="0dp" android:visibility="gone"/>
 
-                        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:gravity="center_vertical" android:orientation="horizontal">
+                    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="10dp" android:baselineAligned="false" android:orientation="horizontal">
 
-                            <TextView android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:letterSpacing="0.08" android:text="@string/main_diagnostics" android:textAllCaps="true" android:textColor="@color/text_secondary" android:textSize="12sp"/>
+                        <com.google.android.material.button.MaterialButton android:id="@+id/dash_card_options" style="@style/Widget.OpenCfMoto.Segment" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_marginEnd="5dp" android:layout_weight="1" android:minHeight="44dp" android:text="@string/home_dash_style" android:textSize="15sp"/>
 
-                            <com.google.android.material.button.MaterialButton android:id="@+id/btn_share_log" style="@style/Widget.OpenCfMoto.Button.Text" android:layout_width="wrap_content" android:layout_height="wrap_content" android:minWidth="0dp" android:text="@string/main_share"/>
-
-                            <com.google.android.material.button.MaterialButton android:id="@+id/btn_clear" style="@style/Widget.OpenCfMoto.Button.Text" android:layout_width="wrap_content" android:layout_height="wrap_content" android:minWidth="0dp" android:text="@string/main_clear"/>
-                        </LinearLayout>
-
-                        <ScrollView android:id="@+id/log_scroll" android:layout_width="match_parent" android:layout_height="220dp" android:layout_marginTop="4dp" android:background="?attr/rsGround" android:fillViewport="true" android:nestedScrollingEnabled="true" android:padding="8dp">
-
-                            <TextView android:id="@+id/log_view" android:layout_width="match_parent" android:layout_height="wrap_content" android:contentDescription="@string/main_logs" android:fontFamily="monospace" android:textColor="#9CDCFE" android:textIsSelectable="true" android:textSize="11sp"/>
-                        </ScrollView>
+                        <com.google.android.material.button.MaterialButton android:id="@+id/btn_hud_view" style="@style/Widget.OpenCfMoto.Segment" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_marginStart="5dp" android:layout_weight="1" android:minHeight="44dp" android:text="@string/cuadro_title" android:textSize="15sp"/>
                     </LinearLayout>
-                </com.google.android.material.card.MaterialCardView>
-            </LinearLayout>
+
+                    </LinearLayout></LinearLayout>
         </LinearLayout>
     </androidx.core.widget.NestedScrollView>
 
     <!-- Connect becomes Disconnect while linking or projecting. Pinned like a thumb button. -->
-    <com.google.android.material.button.MaterialButton android:id="@+id/btn_connect" style="@style/Widget.OpenCfMoto.Button.Connect" android:layout_width="match_parent" android:layout_height="54dp" android:insetTop="0dp" android:insetBottom="0dp" android:layout_marginHorizontal="20dp" android:layout_marginTop="6dp" android:layout_marginBottom="14dp" android:text="@string/main_connect"/>
+    <TextView android:id="@+id/bike_view" android:layout_width="match_parent" android:layout_height="wrap_content" android:ellipsize="end" android:fontFamily="@font/archivo_medium" android:maxLines="3" android:text="@string/main_no_bike_paired_yet" android:textColor="@color/text_secondary" android:textSize="14sp" android:gravity="center" android:layout_marginHorizontal="20dp"/>
+
+                    <com.google.android.material.button.MaterialButton android:id="@+id/btn_connect" style="@style/Widget.OpenCfMoto.Button.Connect" android:layout_width="match_parent" android:layout_height="60dp" android:insetTop="0dp" android:insetBottom="0dp" android:layout_marginHorizontal="20dp" android:layout_marginTop="6dp" android:layout_marginBottom="14dp" android:text="@string/main_connect"/>
 
     <include layout="@layout/include_bottom_nav"/>
 </LinearLayout>

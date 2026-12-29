@@ -66,6 +66,7 @@ class SettingsHubActivity : AppCompatActivity() {
             insets
         }
         val list = findViewById<LinearLayout>(R.id.hub_list)
+        if (!intent.getBooleanExtra(EXTRA_ALL, false)) { simple(list); return }
         // First row: Help (it used to be the "?" icon on Home). Home owns the callbacks, so it shows the menu.
         val help = LayoutInflater.from(this).inflate(R.layout.row_settings_section, list, false)
         help.findViewById<TextView>(R.id.row_icon).text = "❓"
@@ -76,6 +77,8 @@ class SettingsHubActivity : AppCompatActivity() {
             HubHooks.openHome(this)
         }
         list.addView(help)
+        addRow(list, "🏍️", getString(R.string.tab_bike), "") { startActivity(Intent(this, BikeHubActivity::class.java)) }
+        addRow(list, "🗺️", getString(R.string.tab_routes), "") { startActivity(Intent(this, RoutesHubActivity::class.java)) }
         for (section in SettingsSection.entries) {
             val row = LayoutInflater.from(this).inflate(R.layout.row_settings_section, list, false)
             row.findViewById<TextView>(R.id.row_icon).text = section.icon
@@ -105,4 +108,27 @@ class SettingsHubActivity : AppCompatActivity() {
         support.setOnClickListener { Support.open(this) }
         list.addView(support)
     }
+
+    /** The few things a rider changes; everything else is behind "All settings". */
+    private fun simple(list: LinearLayout) {
+        addRow(list, "🏍️", getString(R.string.s368_bike), getString(R.string.s368_bike_sub)) { GarageActivity.start(this) }
+        addRow(list, "🎯", getString(R.string.s368_fit), getString(R.string.s368_fit_sub)) { ScreenFitActivity.start(this) }
+        addRow(list, "🧭", getString(R.string.s368_nav), NavApps.label(this)) { NavApps.choose(this) { recreate() } }
+        addRow(list, "📈", getString(R.string.tab_trips), getString(R.string.s368_trips_sub)) { startActivity(Intent(this, TripsHubActivity::class.java)) }
+        addRow(list, "❓", getString(R.string.settings_help), getString(R.string.settings_help_sub)) { HubHooks.helpPending = true; HubHooks.openHome(this) }
+        addRow(list, "🛠️", getString(R.string.s368_all), getString(R.string.s368_all_sub)) {
+            startActivity(Intent(this, SettingsHubActivity::class.java).putExtra(EXTRA_ALL, true))
+        }
+    }
+
+    private fun addRow(list: LinearLayout, icon: String, title: String, sub: String, click: () -> Unit) {
+        val row = LayoutInflater.from(this).inflate(R.layout.row_settings_section, list, false)
+        row.findViewById<TextView>(R.id.row_icon).text = icon
+        row.findViewById<TextView>(R.id.row_title).text = title
+        row.findViewById<TextView>(R.id.row_sub).apply { text = sub; if (sub.isEmpty()) visibility = android.view.View.GONE }
+        row.setOnClickListener { click() }
+        list.addView(row)
+    }
+
+    companion object { private const val EXTRA_ALL = "all" }
 }

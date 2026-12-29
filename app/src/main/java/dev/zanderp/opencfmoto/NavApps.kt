@@ -29,6 +29,9 @@ object NavApps {
     fun current(ctx: Context): String = remembered(ctx) ?: sessionChoice
         ?: if (!installed(ctx, GOOGLE_PKG) && installed(ctx, WAZE_PKG)) WAZE else GOOGLE
 
+    fun remember(ctx: Context, app: String) =
+        ctx.getSharedPreferences(PREFS, Context.MODE_PRIVATE).edit().putString(KEY, app).apply()
+
     fun label(ctx: Context): String = if (current(ctx) == WAZE) "Waze" else "Google Maps"
 
     fun installed(ctx: Context, pkg: String): Boolean = try {

@@ -13,14 +13,23 @@ if m:
     a,b,c,d=map(int,m.groups());subprocess.run(['adb','shell','input','tap',str((a+c)//2),str((b+d)//2)]);time.sleep(5)
 P
 tap(){ python3 /tmp/tap.py "$1" | tee -a shots/taps.txt; }
+adb emu geo fix 101.6869 3.1390
 adb logcat -c
-adb shell am start -W -n $P/$N.MainActivity; sleep 12
+top(){ adb shell dumpsys activity activities | grep -m1 -E "topResumedActivity|mResumedActivity" | tee -a shots/taps.txt; }
+adb shell am start -W -n $P/$N.MainActivity; sleep 15
 adb shell input keyevent BACK; sleep 5; shot 1-home
-tap "+ Screen 2"; shot 2-editor
-tap "Photo, no map"; shot 3-editor-photo
-tap "Save and use"; adb shell input keyevent BACK; sleep 5; shot 4-home-after-save
-adb shell input swipe 540 1500 540 500 300; sleep 2; shot 5-home-lower
-adb shell input swipe 540 500 540 1500 300; sleep 2
-tap "Edit my screen"; shot 6-edit-again
-adb logcat -d -b crash > shots/crash.txt; adb logcat -d | grep -E "DASH368|MY368|FATAL|E AndroidRuntime" | tail -100 > shots/log.txt
+tap "Screen 2"; shot 2-screen2
+tap "Full map"; shot 3-fullmap
+tap "Screen 3"; tap "Change photo, colour, layout"; shot 4-editor
+tap "Photo, no map"; tap "Done"; top; shot 5-after-done
+tap "Where to?"; shot 6-search
+adb shell input text "Petronas%sTwin%sTowers"; sleep 1; adb shell input keyevent 66; sleep 8; shot 7-results
+adb shell input keyevent BACK; sleep 1; adb shell input keyevent BACK; sleep 2
+adb shell am start -W -n $P/$N.MainActivity; sleep 3
+adb shell input tap 1000 200; sleep 4; shot 8-settings
+# the hand-over: opens the map app and must come back alone
+adb shell pm list packages | grep -E "maps|waze" | tee -a shots/taps.txt
+adb shell am start -W -n $P/$N.MainActivity; sleep 3
+adb shell am start -n $P/$N.NavHandOffActivity --ed lat 3.1579 --ed lon 101.7116 --es name KLCC; sleep 4; top; shot 9-maps; sleep 7; top; shot 9b-back
+adb logcat -d -b crash > shots/crash.txt; adb logcat -d | grep -E "DASH368|MY368|\[NAV\]|FATAL|E AndroidRuntime" | tail -100 > shots/log.txt
 exit 0

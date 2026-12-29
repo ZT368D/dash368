@@ -841,7 +841,7 @@ class MainActivity : AppCompatActivity() {
         (findViewById<View>(R.id.btn_setup) as? MaterialButton)?.setIconResource(R.drawable.ic_settings)
         setupHomeTiles()
         setupQuickRow()
-        setupPreviewSwipe()
+        Dash368.onReady = { if (!isDestroyed) renderDashCard(redrawPreview = true) }
 
         // All components (bike PXC, Android Auto receiver, video pipeline — including those
         // running in the foreground service) log through LogBus; mirror it into the view.
@@ -1088,6 +1088,7 @@ class MainActivity : AppCompatActivity() {
         try { AndroidAutoService.regainForegroundTypes(this) } catch (_: Exception) {}
         try { BackgroundLocationAsk.maybeAsk(this) } catch (_: Exception) {}
         renderQuickDestinations()
+        renderGo(ConnectionState.phase)
         renderDashCard(redrawPreview = true)
         renderGroupCard()
         // Back from the app's permission page / Bluetooth / Wi‑Fi settings: carry on with Connect.
@@ -1606,7 +1607,7 @@ class MainActivity : AppCompatActivity() {
         val card = findViewById<View?>(R.id.dash_card) ?: return
         val connected = AaVideoBridge.pipeline != null && ConnectionState.phase == Phase.STREAMING
         val design = DashboardMode.design(this)
-        val key = "${design.id}|${DashboardMode.isLight(this)}|${DashboardMode.accent(this)}|${DashboardMode.visibleFields(this).sorted()}|${DashboardMode.cardOrder(this)}|${DashPhone.adapterConfigured(this)}|${DashboardMode.background(this).key()}|${DashboardMode.packKey(this)}|${DashboardMode.previewSize(this)}"
+        val key = "${design.id}|${DashboardMode.isLight(this)}|${DashboardMode.accent(this)}|${DashboardMode.visibleFields(this).sorted()}|${DashboardMode.cardOrder(this)}|${DashPhone.adapterConfigured(this)}|${DashboardMode.background(this).key()}|${DashboardMode.packKey(this)}|${DashboardMode.previewSize(this)}|${Dash368.fullMap(this)}"
         val img = findViewById<ImageView>(R.id.dash_card_preview)
         // 3.1: the picture is drawn at the dash's own 800x416 (or the size of a portrait dash) and shown at the full width of the card, with round corners.
         if (img.clipToOutline.not()) {
@@ -1619,13 +1620,14 @@ class MainActivity : AppCompatActivity() {
         }
         if (redrawPreview && key != dashCardKey) {
             dashCardKey = key
-            val (pw, ph) = DashboardMode.previewSize(this)
+            val full = Dash368.fullMap(this)
+            val (pw, ph) = if (full) Dash368.PANEL else DashboardMode.previewSize(this)
             // A portrait dash gets a square box: at the full width it would fill the whole screen.
             (img.layoutParams as? androidx.constraintlayout.widget.ConstraintLayout.LayoutParams)?.let { lp ->
                 val ratio = if (TallLayout.isTall(pw, ph)) "1:1" else "$pw:$ph"
                 if (lp.dimensionRatio != ratio) { lp.dimensionRatio = ratio; img.layoutParams = lp }
             }
-            requestPreview(PreviewJob(design, pw, ph))
+            requestPreview(PreviewJob(design, pw, ph, full))
         }
         val on = DashboardMode.wanted && connected
         val designName = DashboardMode.activePack(this)?.let { DashPackUi.name(this, it) } ?: getString(DashStyleSheet.designLabelRes(design))
@@ -1648,37 +1650,63 @@ class MainActivity : AppCompatActivity() {
         }
         findViewById<View>(R.id.dash_card_options).setOnClickListener(open)
         renderMyScreens()
-        img.setOnClickListener(open)
+        img.setOnClickListener { findViewById<View>(R.id.btn_my368).let { if (it.visibility == View.VISIBLE) it.performClick() } }
         card.visibility = View.VISIBLE
     }
 
     // ── 3.2: swiping over the preview changes the design ─────────────────────────────────────────
 
-    /** The three screens the rider makes: one tap uses it, or opens the editor when it is still empty. */
+    /** What the dash shows: the whole Android Auto picture, or one of the rider's three screens. One tap switches. */
     private fun renderMyScreens() {
+        val full = Dash368.fullMap(this)
         val used = DashboardMode.activePack(this)?.pack?.id
-        var current = 1
+        fun look(button: MaterialButton, on: Boolean) {
+            button.backgroundTintList = android.content.res.ColorStateList.valueOf(RideColors.of(this, if (on) R.color.brand_orange else R.color.surface_high))
+            button.setTextColor(RideColors.of(this, if (on) R.color.on_brand else R.color.text_primary))
+            button.isSelected = on
+        }
+        findViewById<MaterialButton>(R.id.btn_full_map).apply {
+            look(this, full)
+            setOnClickListener { Dash368.useFullMap(context); renderDashCard(redrawPreview = true) }
+        }
+        var current = 0
         listOf(R.id.btn_screen1, R.id.btn_screen2, R.id.btn_screen3).forEachIndexed { i, view ->
             val slot = i + 1
-            val id = My368Store.packId(slot)
-            val made = DashPackStore.get(this, id) != null
-            val selected = made && used == id
-            if (selected) current = slot
+            val on = !full && used == My368Store.packId(slot)
+            if (on) current = slot
             findViewById<MaterialButton>(view).apply {
-                text = getString(if (made) R.string.my368_screen else R.string.my368_new, slot)
-                strokeWidth = if (selected) (2 * resources.displayMetrics.density).toInt() else 0
-                strokeColor = android.content.res.ColorStateList.valueOf(RideColors.of(context, R.color.brand_orange))
-                isSelected = selected
+                text = getString(R.string.my368_screen, slot)
+                look(this, on)
                 setOnClickListener {
-                    if (DashPackStore.get(context, id) == null) My368Activity.open(context, slot)
-                    else { DashboardMode.setPack(context, id); renderDashCard(redrawPreview = true) }
+                    if (Dash368.useScreen(context, slot)) renderDashCard(redrawPreview = true) else My368Activity.open(context, slot)
                 }
             }
         }
-        findViewById<View>(R.id.btn_my368).setOnClickListener { My368Activity.open(this, current) }
+        findViewById<View>(R.id.btn_my368).apply {
+            visibility = if (full) View.INVISIBLE else View.VISIBLE
+            setOnClickListener { My368Activity.open(context, if (current == 0) 1 else current) }
+        }
     }
 
-    private class PreviewJob(val design: DashboardMode.Design, val width: Int, val height: Int)
+    /** "Where to?", Home and Work, or the destination waiting for the bike. */
+    private fun renderGo(phase: Phase) {
+        val waiting = RideNav.waiting
+        findViewById<MaterialButton>(R.id.btn_go_search).apply {
+            text = if (waiting == null) getString(R.string.go_where) else getString(R.string.go_waiting, waiting.name)
+            setOnClickListener {
+                if (RideNav.waiting == null) GoActivity.open(context) else { RideNav.waiting = null; renderGo(ConnectionState.phase) }
+            }
+        }
+        for ((view, slot) in listOf(R.id.btn_go_home to QuickDestinations.SLOT_HOME, R.id.btn_go_work to QuickDestinations.SLOT_WORK)) {
+            findViewById<View>(view).setOnClickListener {
+                val place = RideNav.saved(this, slot)
+                if (place == null) GoActivity.open(this, slot) else { RideNav.go(this, place); renderGo(ConnectionState.phase) }
+            }
+        }
+        if (waiting != null && phase == Phase.STREAMING && resumedNow) RideNav.startWaiting(this)
+    }
+
+    private class PreviewJob(val design: DashboardMode.Design, val width: Int, val height: Int, val full: Boolean)
     private val previews = NewestJob<PreviewJob>()
     private val previewSlide by lazy { DashPreviewSlide(findViewById(R.id.dash_card_preview)) }
 
@@ -1689,7 +1717,9 @@ class MainActivity : AppCompatActivity() {
         Thread({
             while (true) {
                 val job = previews.take() ?: break
-                val bmp = try { DashboardMode.preview(app, job.value.design, job.value.width, job.value.height) } catch (_: Throwable) { null }
+                val bmp = try {
+                    if (job.value.full) Dash368.fullMapPicture(app) else DashboardMode.preview(app, job.value.design, job.value.width, job.value.height)
+                } catch (_: Throwable) { null }
                 runOnUiThread {
                     if (isDestroyed || !previews.isLatest(job)) return@runOnUiThread
                     if (bmp == null) dashCardKey = ""   // not drawn: try again the next time the card is refreshed
@@ -1885,6 +1915,7 @@ class MainActivity : AppCompatActivity() {
 
     private fun renderHomeMode(phase: Phase) {
         renderDashCard()
+        renderGo(phase)
         renderGroupCard()
         val live = sessionAlive(phase)
         // 3.1: the riding tiles (park, pad, this ride) became the quick row; the section stays in the layout, hidden.

@@ -34,6 +34,9 @@ internal object My368Store {
     private const val K = 2f
     private val counter = AtomicInteger((System.currentTimeMillis() / 1000).toInt())
 
+    /** What each screen looks like until the rider changes it. */
+    private val FIRST = listOf(My368Layout.Layout.MAP_LEFT, My368Layout.Layout.DIAL, My368Layout.Layout.MAP_CENTRE)
+
     fun packId(slot: Int) = "${Dash368.PREFIX}my-$slot"
     private fun prefs(ctx: Context) = ctx.applicationContext.getSharedPreferences("my368", Context.MODE_PRIVATE)
     private fun photoKey(slot: Int) = "my368_${slot}_photo"
@@ -41,7 +44,7 @@ internal object My368Store {
 
     fun load(ctx: Context, slot: Int): Choices {
         val p = prefs(ctx)
-        val layout = My368Layout.Layout.byId(p.getString("layout$slot", null))
+        val layout = p.getString("layout$slot", null)?.let { My368Layout.Layout.byId(it) } ?: FIRST[(slot - 1).coerceIn(0, FIRST.size - 1)]
         return Choices(
             layout, boxes(ctx, slot, layout),
             p.getString("colour$slot", null)?.takeIf { it in My368Layout.COLOURS } ?: My368Layout.COLOURS[0],
@@ -75,6 +78,7 @@ internal object My368Store {
     // ── making the design
 
     /** Writes the design for [c] into a folder and returns it, ready to draw. Off the UI thread, one at a time. */
+    @Synchronized
     fun make(ctx: Context, slot: Int, c: Choices): DashPackStore.Installed {
         val folder = File(ctx.cacheDir, "my368-preview").apply { mkdirs() }
         val photo = decode(DashBackgroundStore.file(ctx, photoKey(slot)))
@@ -93,6 +97,7 @@ internal object My368Store {
     }
 
     /** Makes the design and puts it in the app's list like any other. Null when it worked, else the reason. */
+    @Synchronized
     fun install(ctx: Context, slot: Int, c: Choices): String? {
         val made = make(ctx, slot, c)
         val zip = File(ctx.cacheDir, "my368.rsdash")

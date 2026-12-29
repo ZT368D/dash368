@@ -21,6 +21,7 @@ import android.widget.ScrollView
 import android.widget.SeekBar
 import android.widget.TextView
 import android.widget.Toast
+import androidx.activity.OnBackPressedCallback
 import androidx.activity.SystemBarStyle
 import androidx.activity.enableEdgeToEdge
 import androidx.activity.result.PickVisualMediaRequest
@@ -41,6 +42,8 @@ class My368Activity : AppCompatActivity() {
     private val main = Handler(Looper.getMainLooper())
     private val worker = Executors.newSingleThreadExecutor()
     @Volatile private var wanted = 0
+    /** Logo and boxes are shown only when asked for. */
+    private var more = false
 
     private val pickPhoto = registerForActivityResult(ActivityResultContracts.PickVisualMedia()) { uri: Uri? -> if (uri != null) take(uri, logo = false) }
     private val pickLogo = registerForActivityResult(ActivityResultContracts.PickVisualMedia()) { uri: Uri? -> if (uri != null) take(uri, logo = true) }
@@ -62,8 +65,12 @@ class My368Activity : AppCompatActivity() {
         host = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL; setPadding(dp(16), dp(8), dp(16), dp(24)) }
         root.addView(ScrollView(this).apply { addView(host) }, LinearLayout.LayoutParams(-1, 0, 1f))
         root.addView(MaterialButton(this).apply {
-            setText(R.string.my368_save); isAllCaps = false
+            setText(R.string.my368_done); isAllCaps = false; textSize = 17f; minHeight = dp(56)
             setOnClickListener { save(this) }
+            // Back keeps the changes too: what the preview shows is what the dash gets.
+            onBackPressedDispatcher.addCallback(this@My368Activity, object : OnBackPressedCallback(true) {
+                override fun handleOnBackPressed() { if (isEnabled && this@apply.isEnabled) save(this@apply) }
+            })
         }, LinearLayout.LayoutParams(-1, -2).apply { setMargins(dp(16), dp(4), dp(16), dp(8)) })
         setContentView(root)
         ViewCompat.setOnApplyWindowInsetsListener(root) { v, insets ->
@@ -100,10 +107,6 @@ class My368Activity : AppCompatActivity() {
 
     private fun render() {
         host.removeAllViews()
-        title(R.string.my368_screens)
-        row((1..My368Store.SLOTS).map { n ->
-            choice(getString(R.string.my368_screen, n), n == slot) { slot = n; choices = My368Store.load(this, n); render(); draw() }
-        })
         title(R.string.my368_layout)
         val names = listOf(
             My368Layout.Layout.MAP_LEFT to R.string.my368_layout_left, My368Layout.Layout.DIAL to R.string.my368_layout_dial,
@@ -123,6 +126,17 @@ class My368Activity : AppCompatActivity() {
             slider(R.string.my368_dark, 80, choices.dark) { change(dark = it, redraw = false) }
             slider(R.string.my368_position, 100, choices.position) { change(position = it, redraw = false) }
         }
+        title(R.string.my368_colour)
+        for (part in My368Layout.COLOURS.chunked(4)) row(part.map { c ->
+            choice(if (c == choices.colour) "✓" else " ", false) { change(colour = c) }.apply {
+                backgroundTintList = ColorStateList.valueOf(Color.parseColor(c)); setTextColor(Color.BLACK)
+                contentDescription = getString(R.string.my368_colour) + " " + c
+            }
+        })
+        if (!more) {
+            row(listOf(choice(getString(R.string.my368_more), false) { more = true; render() }))
+            return
+        }
         title(R.string.my368_logo)
         row(listOf(
             choice("368D", choices.logo == My368Store.Logo.NAME) { change(logo = My368Store.Logo.NAME) },
@@ -131,13 +145,6 @@ class My368Activity : AppCompatActivity() {
             },
             choice(getString(R.string.my368_logo_none), choices.logo == My368Store.Logo.NONE) { change(logo = My368Store.Logo.NONE) },
         ))
-        title(R.string.my368_colour)
-        for (part in My368Layout.COLOURS.chunked(4)) row(part.map { c ->
-            choice(if (c == choices.colour) "✓" else " ", false) { change(colour = c) }.apply {
-                backgroundTintList = ColorStateList.valueOf(Color.parseColor(c)); setTextColor(Color.BLACK)
-                contentDescription = getString(R.string.my368_colour) + " " + c
-            }
-        })
         title(R.string.my368_boxes)
         val spec = My368Layout.Spec(choices.layout, choices.boxes, choices.colour, true, hasPhoto)
         val current = choices.layout.boxes.indices.map { spec.box(it) }
@@ -209,9 +216,9 @@ class My368Activity : AppCompatActivity() {
         worker.execute {
             val error = try { My368Store.install(app, n, c) } catch (e: Throwable) { e.message ?: e.javaClass.simpleName }
             main.post {
-                if (error == null) { DashboardMode.packsChanged(); DashboardMode.setPack(app, My368Store.packId(n)) }
-                Toast.makeText(app, if (error == null) app.getString(R.string.my368_saved) else app.getString(R.string.my368_failed, error), Toast.LENGTH_LONG).show()
-                button.isEnabled = true
+                if (error == null) { DashboardMode.packsChanged(); Dash368.useScreen(app, n) }
+                else Toast.makeText(app, app.getString(R.string.my368_failed, error), Toast.LENGTH_LONG).show()
+                finish()
             }
         }
     }

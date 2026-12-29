@@ -23,9 +23,10 @@ internal object Dash368 {
     fun init(ctx: Context) {
         val app = ctx.applicationContext
         val prefs = app.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
-        if (prefs.getInt("bundled", 0) >= BUNDLED) return
+        if (prefs.getInt("bundled", 0) >= BUNDLED && prefs.getBoolean("screens", false)) return
         Thread({
             try {
+                if (prefs.getInt("bundled", 0) < BUNDLED) {
                 var ok = true
                 for (id in IDS) ok = install(app, id) && ok
                 if (!prefs.getBoolean("defaults", false) && DashPackStore.get(app, IDS.first()) != null) {
@@ -36,11 +37,65 @@ internal object Dash368 {
                     prefs.edit().putBoolean("defaults", true).apply()
                 }
                 if (ok) prefs.edit().putInt("bundled", BUNDLED).apply()
+                }
+                if (!prefs.getBoolean("screens", false)) {
+                    // Three screens ready to use, each with another layout; one the rider already made stays as it is.
+                    for (n in 1..My368Store.SLOTS) if (DashPackStore.get(app, My368Store.packId(n)) == null) {
+                        My368Store.install(app, n, My368Store.load(app, n))?.let { LogBus.log("[DASH368] screen $n: $it") }
+                    }
+                    if (DashboardMode.packId(app)?.startsWith(PREFIX + "my-") != true) DashboardMode.setPack(app, My368Store.packId(1))
+                    ConnectMode.save(app, ConnectMode.ANDROID_AUTO)   // its switch left Home
+                    prefs.edit().putBoolean("screens", true).apply()
+                }
                 DashboardMode.packsChanged()
+                android.os.Handler(android.os.Looper.getMainLooper()).post { onReady?.invoke() }
             } catch (e: Exception) {
                 LogBus.log("[DASH368] designs not installed: $e")
             }
         }, "dash368-designs").start()
+    }
+
+    /** Home redraws its preview when the first screens are made. */
+    @Volatile var onReady: (() -> Unit)? = null
+
+    // ── what the dash shows
+
+    /** True when the dash shows Android Auto alone: now if it is up, else on the next connect. */
+    fun fullMap(ctx: Context): Boolean =
+        if (AaVideoBridge.pipeline != null && ConnectionState.phase == Phase.STREAMING) !DashboardMode.wanted else !DashboardMode.startInDashboard(ctx)
+
+    fun useFullMap(ctx: Context) {
+        DashboardMode.setStartInDashboard(ctx, false)
+        DashboardMode.set(ctx, false)
+    }
+
+    /** False when that screen was never made (or was deleted). */
+    fun useScreen(ctx: Context, slot: Int): Boolean {
+        val id = My368Store.packId(slot)
+        if (DashPackStore.get(ctx, id) == null) return false
+        DashboardMode.setPack(ctx, id)
+        DashboardMode.setStartInDashboard(ctx, true)
+        DashboardMode.set(ctx, true)      // refused quietly while the bike isn't connected
+        return true
+    }
+
+    fun fullMapPicture(ctx: Context): android.graphics.Bitmap {
+        val (w, h) = PANEL
+        val b = android.graphics.Bitmap.createBitmap(w, h, android.graphics.Bitmap.Config.ARGB_8888)
+        val c = android.graphics.Canvas(b)
+        c.drawColor(0xFF10151B.toInt())
+        val p = android.graphics.Paint(android.graphics.Paint.ANTI_ALIAS_FLAG)
+        p.style = android.graphics.Paint.Style.STROKE; p.strokeCap = android.graphics.Paint.Cap.ROUND
+        fun road(color: Int, width: Float, vararg xy: Float) {
+            val path = android.graphics.Path().apply { moveTo(xy[0], xy[1]); for (i in 2 until xy.size step 2) lineTo(xy[i], xy[i + 1]) }
+            p.color = color; p.strokeWidth = width; c.drawPath(path, p)
+        }
+        road(0xFF26313B.toInt(), 14f, 0f, 120f, 1024f, 80f); road(0xFF26313B.toInt(), 14f, 220f, 0f, 300f, 425f)
+        road(0xFF26313B.toInt(), 18f, 0f, 340f, 1024f, 290f); road(0xFF26313B.toInt(), 14f, 780f, 0f, 720f, 425f)
+        p.style = android.graphics.Paint.Style.FILL
+        p.color = 0xFFF1F4EC.toInt(); p.textSize = 44f; p.textAlign = android.graphics.Paint.Align.CENTER
+        c.drawText(ctx.getString(R.string.my368_full_map_picture), w / 2f, h / 2f + 15f, p)
+        return b
     }
 
     private fun install(app: Context, id: String): Boolean {

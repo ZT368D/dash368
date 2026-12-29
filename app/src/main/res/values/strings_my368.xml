@@ -2,10 +2,8 @@
 <resources>
     <string name="my368_title" translatable="false">My 368D screen</string>
     <string name="my368_name" translatable="false">My 368D %1$d</string>
-    <string name="my368_screens" translatable="false">Which screen</string>
     <string name="my368_screen" translatable="false">Screen %1$d</string>
-    <string name="my368_new" translatable="false">+ Screen %1$d</string>
-    <string name="my368_edit" translatable="false">Edit my screen</string>
+    <string name="my368_edit" translatable="false">Change photo, colour, layout</string>
     <string name="my368_layout" translatable="false">Layout</string>
     <string name="my368_layout_left" translatable="false">Map left</string>
     <string name="my368_layout_dial" translatable="false">Speed dial</string>
@@ -23,8 +21,7 @@
     <string name="my368_colour" translatable="false">Colour</string>
     <string name="my368_boxes" translatable="false">Information boxes</string>
     <string name="my368_box" translatable="false">Box %1$d shows</string>
-    <string name="my368_save" translatable="false">Save and use</string>
-    <string name="my368_saved" translatable="false">Saved. It is now your dash screen.</string>
+    <string name="my368_done" translatable="false">Done</string>
     <string name="my368_failed" translatable="false">Not saved: %1$s</string>
     <string name="my368_picture_failed" translatable="false">That picture could not be opened. Try another one.</string>
     <!-- Same order as My368Layout.READINGS. -->
@@ -33,4 +30,31 @@
         <item>Phone battery</item><item>Outside temperature</item><item>Heading</item><item>RPM (needs OBD)</item>
         <item>Coolant (needs OBD)</item><item>Bike battery (needs OBD)</item><item>Throttle (needs OBD)</item>
     </string-array>
+
+    <string name="my368_more" translatable="false">Logo and information boxes</string>
+    <string name="my368_full_map" translatable="false">Full map</string>
+    <string name="my368_full_map_picture" translatable="false">Android Auto, full screen</string>
+    <string name="go_where" translatable="false">Where to?</string>
+    <string name="go_waiting" translatable="false">%1$s, when the bike connects  ✕</string>
+    <string name="go_hint" translatable="false">Search a place or address</string>
+    <string name="go_set_home" translatable="false">Search your home address</string>
+    <string name="go_set_work" translatable="false">Search your work address</string>
+    <string name="go_home_empty" translatable="false">Set home</string>
+    <string name="go_work_empty" translatable="false">Set work</string>
+    <string name="go_change" translatable="false">Change</string>
+    <string name="go_open_with" translatable="false">Open the route with</string>
+    <string name="go_searching" translatable="false">Searching…</string>
+    <string name="go_none" translatable="false">Nothing found. Try the area name too.</string>
+    <string name="go_failed" translatable="false">Search is not working. Check your internet.</string>
+    <string name="go_no_app" translatable="false">Waze or Google Maps could not be opened.</string>
+    <string name="go_starting" translatable="false">Starting %1$s. 368D comes back by itself.</string>
+    <string name="go_recent" translatable="false">Recent</string>
+    <string name="s368_bike" translatable="false">My bike</string>
+    <string name="s368_bike_sub" translatable="false">Bike, photo and pairing</string>
+    <string name="s368_fit" translatable="false">Fit the picture to the dash</string>
+    <string name="s368_fit_sub" translatable="false">If the edges are cut off</string>
+    <string name="s368_nav" translatable="false">Navigation app</string>
+    <string name="s368_trips_sub" translatable="false">Your recorded rides</string>
+    <string name="s368_all" translatable="false">All settings</string>
+    <string name="s368_all_sub" translatable="false">Buttons, connection, map, privacy and more</string>
 </resources>
