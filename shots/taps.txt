@@ -1,0 +1,14 @@
+Screen 2 True
+Full map True
+Screen 3 True
+Edit screen True
+Photo, no map True
+Done True
+    topResumedActivity=ActivityRecord{bc2a331 u0 my.dash368.app/dev.zanderp.opencfmoto.MainActivity t8}
+Themes True
+Get more True
+368 Sport True
+Full map True
+Theme: 368 Sport False
+Themes True
+Add a file True

@@ -1,0 +1,1 @@
+12-29 16:44:12.603  3718  3793 I OpenCfMoto: [NAV] next-turn arrow ON: advertising the navigation-status service
