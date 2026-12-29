@@ -8,7 +8,7 @@
         <item name="rsSurface">@color/surface</item>
         <item name="rsSurfaceHigh">@color/surface_high</item>
         <item name="rsOutline">@color/outline</item>
-        <item name="rsGlow">#FF2A3A30</item>
+        <item name="rsGlow">#FF262626</item>
         <item name="rsAccent">@color/brand_orange</item>
         <item name="rsAccentDark">@color/brand_orange_dark</item>
         <item name="rsOnAccent">@color/on_brand</item>

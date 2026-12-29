@@ -4,6 +4,8 @@
     <string name="my368_name" translatable="false">My 368D %1$d</string>
     <string name="my368_screens" translatable="false">Which screen</string>
     <string name="my368_screen" translatable="false">Screen %1$d</string>
+    <string name="my368_new" translatable="false">+ Screen %1$d</string>
+    <string name="my368_edit" translatable="false">Edit my screen</string>
     <string name="my368_layout" translatable="false">Layout</string>
     <string name="my368_layout_left" translatable="false">Map left</string>
     <string name="my368_layout_dial" translatable="false">Speed dial</string>

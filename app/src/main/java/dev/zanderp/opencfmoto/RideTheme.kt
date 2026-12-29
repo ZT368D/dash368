@@ -28,7 +28,7 @@ enum class RideBody(
     GREY("grey", 0x1C1D1F, 0x27292C, 0x313437, 0x44484D, 0x2D3033, 0x5A5F66, R.style.ThemeOverlay_Rs_Body_Grey, R.string.theme_body_grey),
     BURGUNDY("burgundy", 0x221518, 0x2E1D21, 0x3A262B, 0x523840, 0x372228, 0x6A2A36, R.style.ThemeOverlay_Rs_Body_Burgundy, R.string.theme_body_burgundy),
     ;
-    companion object { fun of(id: String?): RideBody = entries.firstOrNull { it.id == id } ?: GREEN }
+    companion object { fun of(id: String?): RideBody = entries.firstOrNull { it.id == id } ?: BLACK }
 }
 
 enum class RideAccent(
@@ -41,15 +41,16 @@ enum class RideAccent(
     LIME("lime", 0xB6E04C, 0x8FB23A, 0x141A08, 0xFF6B5E, R.style.ThemeOverlay_Rs_Accent_Lime, R.string.theme_accent_lime),
     SILVER("silver", 0xC9D3DC, 0x9FA9B2, 0x111A24, 0xFF6B5E, R.style.ThemeOverlay_Rs_Accent_Silver, R.string.theme_accent_silver),
     ;
-    companion object { fun of(id: String?): RideAccent = entries.firstOrNull { it.id == id } ?: GOLD }
+    companion object { fun of(id: String?): RideAccent = entries.firstOrNull { it.id == id } ?: ORANGE }
 }
 
 data class RideTheme(val body: RideBody, val accent: RideAccent) {
     companion object {
-        val standard = RideTheme(RideBody.GREEN, RideAccent.GOLD)
+        val standard = RideTheme(RideBody.BLACK, RideAccent.ORANGE)
         /** The ready-made pairs, in the order the picker shows them. */
         val presets = listOf(
             standard,
+            RideTheme(RideBody.GREEN, RideAccent.GOLD),
             RideTheme(RideBody.BLACK, RideAccent.RED),
             RideTheme(RideBody.BLUE, RideAccent.SILVER),
             RideTheme(RideBody.GREY, RideAccent.ORANGE),

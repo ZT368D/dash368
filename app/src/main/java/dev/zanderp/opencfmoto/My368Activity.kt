@@ -47,7 +47,7 @@ class My368Activity : AppCompatActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
-        slot = savedInstanceState?.getInt("slot") ?: 1
+        slot = (savedInstanceState?.getInt("slot") ?: intent.getIntExtra("slot", 1)).coerceIn(1, My368Store.SLOTS)
         choices = My368Store.load(this, slot)
         val root = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL; setBackgroundColor(RideColors.of(this@My368Activity, R.color.bg)) }
         // The preview stays on top while the choices scroll under it.
@@ -252,5 +252,5 @@ class My368Activity : AppCompatActivity() {
 
     private fun dp(v: Int) = (v * resources.displayMetrics.density).toInt()
 
-    companion object { fun open(ctx: Context) = ctx.startActivity(Intent(ctx, My368Activity::class.java)) }
+    companion object { fun open(ctx: Context, slot: Int = 1) = ctx.startActivity(Intent(ctx, My368Activity::class.java).putExtra("slot", slot)) }
 }

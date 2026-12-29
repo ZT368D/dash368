@@ -6,7 +6,7 @@ import org.junit.Test
 
 class RideThemeTest {
     @Test fun standardIsMatteGreenAndGold() {
-        assertEquals(RideTheme(RideBody.GREEN, RideAccent.GOLD), RideTheme.standard)
+        assertEquals(RideTheme(RideBody.BLACK, RideAccent.ORANGE), RideTheme.standard)
         assertEquals(0x1A231D, RideBody.GREEN.ground)
         assertEquals(0xD1A955, RideAccent.GOLD.color)
         assertEquals(6, RideTheme.presets.size)

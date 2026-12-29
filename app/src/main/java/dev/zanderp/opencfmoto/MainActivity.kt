@@ -995,7 +995,7 @@ class MainActivity : AppCompatActivity() {
 
         findViewById<Button>(R.id.btn_setup).setOnClickListener { SetupActivity.start(this) }
         // Menus: tapping the bike header opens the Garage; Help lives in Settings (first row); tabs at the bottom.
-        findViewById<View>(R.id.hero_card).setOnClickListener { GarageActivity.start(this) }
+        findViewById<View>(R.id.hero_card).apply { clipToOutline = true; setOnClickListener { GarageActivity.start(this@MainActivity) } }
         BottomNav.bind(this, NavTab.HOME)
         findViewById<View>(R.id.btn_home_settings)?.setOnClickListener { startActivity(BottomNav.settingsIntent(this)) }
         HubHooks.stopEverything = { stopEverything() }
@@ -1647,12 +1647,36 @@ class MainActivity : AppCompatActivity() {
             )
         }
         findViewById<View>(R.id.dash_card_options).setOnClickListener(open)
-        findViewById<View>(R.id.btn_my368).setOnClickListener { My368Activity.open(this) }
+        renderMyScreens()
         img.setOnClickListener(open)
         card.visibility = View.VISIBLE
     }
 
     // ── 3.2: swiping over the preview changes the design ─────────────────────────────────────────
+
+    /** The three screens the rider makes: one tap uses it, or opens the editor when it is still empty. */
+    private fun renderMyScreens() {
+        val used = DashboardMode.activePack(this)?.pack?.id
+        var current = 1
+        listOf(R.id.btn_screen1, R.id.btn_screen2, R.id.btn_screen3).forEachIndexed { i, view ->
+            val slot = i + 1
+            val id = My368Store.packId(slot)
+            val made = DashPackStore.get(this, id) != null
+            val selected = made && used == id
+            if (selected) current = slot
+            findViewById<MaterialButton>(view).apply {
+                text = getString(if (made) R.string.my368_screen else R.string.my368_new, slot)
+                strokeWidth = if (selected) (2 * resources.displayMetrics.density).toInt() else 0
+                strokeColor = android.content.res.ColorStateList.valueOf(RideColors.of(context, R.color.brand_orange))
+                isSelected = selected
+                setOnClickListener {
+                    if (DashPackStore.get(context, id) == null) My368Activity.open(context, slot)
+                    else { DashboardMode.setPack(context, id); renderDashCard(redrawPreview = true) }
+                }
+            }
+        }
+        findViewById<View>(R.id.btn_my368).setOnClickListener { My368Activity.open(this, current) }
+    }
 
     private class PreviewJob(val design: DashboardMode.Design, val width: Int, val height: Int)
     private val previews = NewestJob<PreviewJob>()
@@ -1865,7 +1889,7 @@ class MainActivity : AppCompatActivity() {
         val live = sessionAlive(phase)
         // 3.1: the riding tiles (park, pad, this ride) became the quick row; the section stays in the layout, hidden.
         findViewById<View?>(R.id.live_section)?.visibility = View.GONE
-        findViewById<TextView?>(R.id.hero_name)?.textSize = if (live) 34f else 40f
+        findViewById<TextView?>(R.id.hero_name)?.textSize = 24f
         placeLiveShare(big = live)
         renderParked()
         renderPkeCard()
