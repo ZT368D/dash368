@@ -13,6 +13,8 @@ if m:
     a,b,c,d=map(int,m.groups());subprocess.run(['adb','shell','input','tap',str((a+c)//2),str((b+d)//2)]);time.sleep(5)
 P
 tap(){ python3 /tmp/tap.py "$1" | tee -a shots/taps.txt; }
+adb shell settings put global hide_error_dialogs 1
+adb shell settings put secure anr_show_background 0
 adb emu geo fix 101.6869 3.1390
 adb logcat -c
 top(){ adb shell dumpsys activity activities | grep -m1 -E "topResumedActivity|mResumedActivity" | tee -a shots/taps.txt; }

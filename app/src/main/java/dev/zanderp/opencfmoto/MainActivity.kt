@@ -808,7 +808,7 @@ class MainActivity : AppCompatActivity() {
         if (LaunchOrders.stale(savedInstanceState != null, intent?.flags ?: 0)) LaunchOrders.KEYS.forEach { intent?.removeExtra(it) }
         AppSettings.applyToHolder(this)
         DashboardMode.publishShortcut(this)
-        enableEdgeToEdge()
+        enableEdgeToEdge(androidx.activity.SystemBarStyle.dark(android.graphics.Color.TRANSPARENT), androidx.activity.SystemBarStyle.dark(android.graphics.Color.TRANSPARENT))
         setContentView(R.layout.activity_main)
         ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main)) { v, insets ->
             val b = insets.getInsets(SafeInsets.BARS)
