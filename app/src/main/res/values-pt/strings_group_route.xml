@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="grp_route_title">Rota do grupo</string>
+    <string name="grp_route_follow">Seguir esta rota</string>
+    <string name="grp_route_share">Partilhar uma rota</string>
+    <string name="grp_route_stop">Deixar de partilhar</string>
+    <string name="grp_route_newer">Há uma rota mais recente</string>
+    <string name="grp_route_consent">A rota e as paragens que partilhares são vistas pelos outros membros do grupo e apagadas quando a saída termina.</string>
+    <string name="grp_route_none_saved">Abre primeiro um GPX em Mapa para o teres em «As minhas rotas».</string>
+    <string name="grp_route_wait">Espera %1$d s para voltar a mudar a rota.</string>
+    <string name="grp_route_failed">Não foi possível partilhar a rota.</string>
+    <string name="grp_route_sent">Rota partilhada com o grupo.</string>
+    <string name="grp_route_keep">Guardar em As minhas rotas</string>
+    <string name="grp_route_kept">Guardada em As minhas rotas.</string>
+    <string name="grp_route_common_stop">Próxima paragem do grupo: %1$s</string>
+    <string name="grp_route_common_stop_at">Próxima paragem do grupo: %1$s · %2$s</string>
+    <string name="grp_route_trim_note">É enviada sem os primeiros e os últimos 300 m.</string>
+    <string name="grp_route_trim_stops">É enviada sem os primeiros e os últimos 300 m, nem as %1$d paragens que lá estão.</string>
+    <string name="grp_evt_last">%1$s vai em último, a %2$s</string>
+    <string name="grp_evt_behind_many">%1$d ficam para trás, o mais distante a %2$s</string>
+</resources>

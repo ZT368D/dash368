@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="whats_new_title_30">Novinky ve verzi 3.0</string>
+    <string name="whats_new_body_30">👥 Skupinové jízdy (ve zkoušce): vytvoř jízdu s kódem nebo QR a na mapě uvidíš, kde je kdo. Android a iPhone jsou ve stejné skupině, se společnou trasou a zastávkami.\n\nSkupinové jízdy jsou ve zkoušce. Napiš nám, jak ti fungují: každý názor pomáhá.\n\n🗺️ Vlastní mapa a navigace: naviguj na displeji motorky bez Android Auto, s hlasovými pokyny, časem příjezdu a offline oblastmi.\n\n🚨 Radary, úseky a limity: upozornění na radary na trase, rychlostní limit silnice a tvůj průměr naživo v úseku.\n\n📍 Trasy GPX se zastávkami: otevři GPX z libovolné aplikace, s další zastávkou a upozorněním při příjezdu.\n\n🏠 Tvoje obvyklá trasa: mapa se v telefonu učí cesty, které opakuješ. Tvoje jízdy se nenahrávají.\n\n📊 Dashboardy a barvy: tvůj návrh funguje i s mapou RideScreen a barvy aplikace mohou ladit s tvou motorkou.\n\n🔌 Stabilnější spojení Wi-Fi s motorkou a opraveno několik pádů.</string>
+</resources>

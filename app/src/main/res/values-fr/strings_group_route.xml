@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="grp_route_title">Itinéraire du groupe</string>
+    <string name="grp_route_follow">Suivre cet itinéraire</string>
+    <string name="grp_route_share">Partager un itinéraire</string>
+    <string name="grp_route_stop">Arrêter le partage</string>
+    <string name="grp_route_newer">Il y a un itinéraire plus récent</string>
+    <string name="grp_route_consent">L’itinéraire et les arrêts que tu partages sont vus par les autres membres du groupe et supprimés à la fin de la sortie.</string>
+    <string name="grp_route_none_saved">Ouvre d’abord un GPX dans Carte pour l’avoir dans « Mes itinéraires ».</string>
+    <string name="grp_route_wait">Attends %1$d s avant de changer encore l’itinéraire.</string>
+    <string name="grp_route_failed">L’itinéraire n’a pas pu être partagé.</string>
+    <string name="grp_route_sent">Itinéraire partagé avec le groupe.</string>
+    <string name="grp_route_keep">Enregistrer dans Mes itinéraires</string>
+    <string name="grp_route_kept">Enregistré dans Mes itinéraires.</string>
+    <string name="grp_route_common_stop">Prochain arrêt du groupe : %1$s</string>
+    <string name="grp_route_common_stop_at">Prochain arrêt du groupe : %1$s · %2$s</string>
+    <string name="grp_route_trim_note">Il est envoyé sans ses 300 premiers et derniers mètres.</string>
+    <string name="grp_route_trim_stops">Il est envoyé sans ses 300 premiers et derniers mètres, ni les %1$d arrêts qui s\'y trouvent.</string>
+    <string name="grp_evt_last">%1$s roule en dernier, à %2$s</string>
+    <string name="grp_evt_behind_many">%1$d sont distancés, le plus loin à %2$s</string>
+</resources>

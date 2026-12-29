@@ -1,0 +1,361 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
+// Copyright (C) 2026 Alexandru <https://alexandru.rocks> and the OpenCfMoto contributors.
+// Part of OpenCfMoto. Free software under the GNU AGPL v3 or later; see LICENSE and NOTICE.
+package dev.zanderp.opencfmoto
+
+import org.json.JSONArray
+import org.json.JSONObject
+import kotlin.concurrent.thread
+import kotlin.math.abs
+import kotlin.math.asin
+import kotlin.math.cos
+import kotlin.math.min
+import kotlin.math.sin
+import kotlin.math.sqrt
+
+/**
+ * Worldwide place search / autocomplete for Map.
+ * Uses Photon (location-biased) + settlement query so short prefixes prefer major
+ * nearby cities over tiny locals / far-away name collisions. No region hardcoding.
+ */
+object NominatimSearch {
+    data class PoiChip(val label: String, val query: String)
+
+    val POI_CHIPS = listOf(
+        PoiChip("Fuel", "amenity=fuel"),
+        PoiChip("Cafe", "amenity=cafe"),
+        PoiChip("Food", "amenity=restaurant"),
+        PoiChip("Parking", "amenity=parking"),
+        PoiChip("Hotel", "tourism=hotel"),
+        PoiChip("ATM", "amenity=atm"),
+        PoiChip("Hospital", "amenity=hospital"),
+        PoiChip("Viewpoint", "tourism=viewpoint"),
+    )
+
+    fun searchAsync(
+        query: String,
+        nearLat: Double? = null,
+        nearLon: Double? = null,
+        /** Search-as-you-type: Photon only, never Nominatim (its usage policy forbids autocomplete). */
+        liveOnly: Boolean = false,
+        onResult: (List<MapPlace>) -> Unit,
+        onError: (String) -> Unit,
+        /**
+         * Who is asking (one per screen). Each source has its own "only the last one counts" ticket, so a search on the
+         * phone no longer cancels one on the dash map. Typing (liveOnly) and a full search (Go) of the same source also
+         * have separate tickets, so Go is always answered. The default keeps the old callers working.
+         */
+        source: String = DEFAULT_SOURCE,
+        /**
+         * Called (on the search thread) instead of [onResult]/[onError] when a newer search of the same source and kind
+         * replaced this one, so the caller can restore what it showed while waiting (button text, "searching...").
+         */
+        onSuperseded: (() -> Unit)? = null,
+    ) {
+        // Typing fires one search per pause; each took seconds and they queued one behind the other, so the list
+        // showed the answer to what had been typed three letters ago (rc5 ride, 9 Dec). Only the last one counts.
+        val key = SearchTickets.key(source, liveOnly)
+        val ticket = tickets.next(key)
+        thread(name = "place-search") {
+            try {
+                val found = search(query, nearLat, nearLon, liveOnly) { tickets.isLatest(key, ticket) }
+                if (tickets.isLatest(key, ticket)) onResult(found) else onSuperseded?.invoke()
+            } catch (e: Exception) {
+                if (tickets.isLatest(key, ticket)) onError(e.message ?: "Search failed") else onSuperseded?.invoke()
+            }
+        }
+    }
+
+    const val DEFAULT_SOURCE = ""
+    private val tickets = SearchTickets()
+    private const val PHOTON_TIMEOUT_MS = 5_000
+
+    fun search(
+        query: String, nearLat: Double? = null, nearLon: Double? = null, liveOnly: Boolean = false,
+        wanted: () -> Boolean = { true },
+    ): List<MapPlace> {
+        val q = query.trim()
+        if (q.isEmpty()) return emptyList()
+
+        val cacheKey = cacheKey(q, nearLat, nearLon)
+        cacheGet(cacheKey)?.let { return it }
+        if (!wanted()) return emptyList()
+
+        val number = PlaceSearchLogic.houseNumber(q)
+        val result = if (nearLat != null && nearLon != null) {
+            val t0 = System.currentTimeMillis()
+            var photon = runCatching { searchPhotonBiased(q, nearLat, nearLon) }.getOrElse { err ->
+                LogBus.log("[search] Photon failed: $err")
+                emptyList()
+            }
+            if (!wanted()) return emptyList()
+            // A street with its number: Photon often answers with the street alone. Nominatim knows the door
+            // when it is mapped, so its answer goes first.
+            var doors = 0
+            if (!liveOnly && number != null && photon.none { PlaceSearchLogic.sameNumber(it.houseNumber, number) }) {
+                val exact = runCatching { searchNominatim(q, nearLat, nearLon) }.getOrDefault(emptyList())
+                    .filter { PlaceSearchLogic.sameNumber(it.houseNumber, number) }
+                doors = exact.size
+                photon = exact + photon
+            }
+            LogBus.log("[search] ${q.length} letters${if (number != null) ", house number ($doors doors from Nominatim)" else ""}: " +
+                "${photon.size} results in ${System.currentTimeMillis() - t0} ms")
+            if (photon.isNotEmpty() || liveOnly) rankScored(photon, q, nearLat, nearLon)
+            else rankScored(searchNominatim(q, nearLat, nearLon), q, nearLat, nearLon)
+        } else if (liveOnly) {
+            emptyList()
+        } else {
+            rankScored(searchNominatim(q, nearLat, nearLon), q, nearLat, nearLon)
+        }
+        // A live (Photon-only) answer is not kept: the full search may add the exact door from Nominatim.
+        if (result.isNotEmpty() && !liveOnly) cachePut(cacheKey, result)
+        return result
+    }
+
+    // --- Tiny LRU cache so retyping / re-searching the same thing doesn't re-hit the network. ---
+    private const val CACHE_MAX = 64
+    private val cache = object : LinkedHashMap<String, List<MapPlace>>(16, 0.75f, true) {
+        override fun removeEldestEntry(eldest: MutableMap.MutableEntry<String, List<MapPlace>>) =
+            size > CACHE_MAX
+    }
+
+    private fun cacheKey(q: String, lat: Double?, lon: Double?): String {
+        val near = if (lat != null && lon != null) "%.2f,%.2f".format(lat, lon) else "-"
+        return "${q.lowercase()}|$near"
+    }
+
+    private fun cacheGet(key: String): List<MapPlace>? = synchronized(cache) { cache[key] }
+    private fun cachePut(key: String, value: List<MapPlace>) { synchronized(cache) { cache[key] = value } }
+
+    /**
+     * Two Photon queries, then one rank:
+     * 1) general autocomplete (POIs / streets / everything near you)
+     * 2) settlements only (city/town/municipality) so "Cons" → Constanța, not a metro stop
+     */
+    private fun searchPhotonBiased(query: String, nearLat: Double, nearLon: Double): List<ScoredPlace> {
+        // Both at once: one after the other doubled the wait for every suggestion.
+        var settlements: List<ScoredPlace> = emptyList()
+        val side = thread(name = "place-search-towns") {
+            settlements = runCatching { fetchPhoton(query, nearLat, nearLon, limit = 10, settlementsOnly = true) }
+                .getOrDefault(emptyList())
+        }
+        val general = fetchPhoton(query, nearLat, nearLon, limit = 12, settlementsOnly = false)
+        side.join(PHOTON_TIMEOUT_MS.toLong())
+        return general + settlements
+    }
+
+    private fun fetchPhoton(
+        query: String,
+        nearLat: Double,
+        nearLon: Double,
+        limit: Int,
+        settlementsOnly: Boolean,
+    ): List<ScoredPlace> {
+        val enc = AppHttp.encode(query)
+        val bias = if (settlementsOnly) 0.12 else 0.2
+        var url =
+            "https://photon.komoot.io/api/?q=$enc&lat=$nearLat&lon=$nearLon&limit=$limit" +
+                "&location_bias_scale=$bias&lang=default"
+        if (settlementsOnly) {
+            url += "&osm_tag=place:city&osm_tag=place:town&osm_tag=place:municipality"
+        }
+        run {
+            val root = JSONObject(AppHttp.getText(url, connectTimeoutMs = PHOTON_TIMEOUT_MS, readTimeoutMs = PHOTON_TIMEOUT_MS))
+            val features = root.optJSONArray("features") ?: JSONArray()
+            return buildList {
+                for (i in 0 until features.length()) {
+                    val f = features.getJSONObject(i)
+                    val geom = f.getJSONObject("geometry")
+                    val coords = geom.getJSONArray("coordinates")
+                    val lon = coords.getDouble(0)
+                    val lat = coords.getDouble(1)
+                    val p = f.getJSONObject("properties")
+                    val door = p.optString("housenumber")
+                    val name = PlaceSearchLogic.displayName(p.optString("name"), p.optString("street"), door)
+                    val type = p.optString("osm_value").ifBlank { p.optString("type") }
+                    add(
+                        ScoredPlace(
+                            place = MapPlace(
+                                name = name,
+                                lat = lat,
+                                lon = lon,
+                                category = type,
+                                subtitle = buildPhotonSubtitle(p),
+                            ),
+                            type = type,
+                            importance = extentImportance(p) + p.optDouble("importance", 0.0),
+                            nameMatch = name,
+                            houseNumber = door,
+                        ),
+                    )
+                }
+            }
+        }
+    }
+
+    private fun searchNominatim(
+        query: String,
+        nearLat: Double?,
+        nearLon: Double?,
+    ): List<ScoredPlace> {
+        val enc = AppHttp.encode(query)
+        var url =
+            "https://nominatim.openstreetmap.org/search?q=$enc&format=jsonv2&addressdetails=1&limit=20"
+        if (nearLat != null && nearLon != null) {
+            // Soft regional preference (~180 km); bounded=0 still allows farther matches.
+            val d = 1.6
+            url += "&viewbox=${nearLon - d},${nearLat + d},${nearLon + d},${nearLat - d}&bounded=0"
+        }
+        // Nominatim usage policy: at most 1 request/second from a single source.
+        AppHttp.throttle("nominatim.openstreetmap.org", 1_100)
+        run {
+            val arr = JSONArray(AppHttp.getText(url))
+            return buildList {
+                for (i in 0 until arr.length()) {
+                    val o = arr.getJSONObject(i)
+                    val display = o.optString("display_name")
+                    val address = o.optJSONObject("address")
+                    val door = address?.optString("house_number").orEmpty()
+                    val road = address?.optString("road").orEmpty()
+                    val name = if (door.isNotBlank() && road.isNotBlank()) {
+                        PlaceSearchLogic.displayName(o.optString("name"), road, door)
+                    } else {
+                        o.optString("name").ifBlank { display.substringBefore(',').ifBlank { "Place" } }
+                    }
+                    val type = o.optString("type").ifBlank { o.optString("addresstype") }
+                    add(
+                        ScoredPlace(
+                            place = MapPlace(
+                                name = name,
+                                lat = o.getDouble("lat"),
+                                lon = o.getDouble("lon"),
+                                category = type,
+                                subtitle = display,
+                            ),
+                            type = type,
+                            importance = o.optDouble("importance", 0.0),
+                            nameMatch = name,
+                            houseNumber = door,
+                        ),
+                    )
+                }
+            }
+        }
+    }
+
+    private fun rankScored(
+        items: List<ScoredPlace>,
+        query: String,
+        nearLat: Double?,
+        nearLon: Double?,
+    ): List<MapPlace> {
+        val q = query.trim().lowercase()
+        val number = PlaceSearchLogic.houseNumber(query)
+        val km = { s: ScoredPlace ->
+            if (nearLat != null && nearLon != null) haversineKm(nearLat, nearLon, s.place.lat, s.place.lon) else 0.0
+        }
+        return PlaceSearchLogic.dropFarAway(items, km)
+            .map { s ->
+                val distKm = if (nearLat != null && nearLon != null) {
+                    haversineKm(nearLat, nearLon, s.place.lat, s.place.lon)
+                } else {
+                    500.0
+                }
+                val typeW = typeWeight(s.type)
+                val name = s.nameMatch.lowercase()
+                val nameBonus = when {
+                    name == q -> 40.0
+                    name.startsWith(q) -> 28.0
+                    name.contains(q) -> 10.0
+                    else -> 0.0
+                }
+                // Soft distance: nearby wins ties; major cities a few hundred km away still beat
+                // hamlets/POIs next door and same-name cities on other continents.
+                val distPenalty = when {
+                    distKm < 50 -> distKm * 0.12
+                    distKm < 150 -> 6.0 + (distKm - 50) * 0.35
+                    distKm < 500 -> 41.0 + (distKm - 150) * 0.55
+                    distKm < 2000 -> 233.0 + (distKm - 500) * 0.35
+                    else -> 758.0 + distKm * 0.15
+                }
+                // The door that was asked for comes before its street and before anything else with that name.
+                val doorBonus = if (PlaceSearchLogic.sameNumber(s.houseNumber, number)) 2_000.0 else 0.0
+                val score = typeW * 12.0 + s.importance * 90.0 + nameBonus + doorBonus - distPenalty
+                s.place to score
+            }
+            .sortedByDescending { it.second }
+            .map { it.first }
+            .distinctBy { "${it.name.lowercase()}|${"%.3f".format(it.lat)}|${"%.3f".format(it.lon)}" }
+            .take(12)
+    }
+
+    /** Place rank: city/municipality ≫ village/hamlet ≫ random POI. */
+    private fun typeWeight(type: String): Double = when (type.lowercase()) {
+        "city", "municipality" -> 100.0
+        "town" -> 88.0
+        "administrative", "county", "state", "region" -> 70.0
+        "suburb", "borough", "quarter", "neighbourhood", "neighborhood" -> 45.0
+        "village" -> 28.0
+        "hamlet", "isolated_dwelling", "farm", "allotments" -> 8.0
+        "locality" -> 22.0
+        "highway", "road", "residential" -> 35.0
+        "station", "bus_stop", "tram_stop", "subway_entrance" -> 12.0
+        else -> 20.0
+    }
+
+    /** Larger Photon extent ≈ bigger settlement — useful worldwide importance proxy. */
+    private fun extentImportance(p: JSONObject): Double {
+        val ext = p.optJSONArray("extent") ?: return 0.0
+        if (ext.length() < 4) return 0.0
+        val w = abs(ext.getDouble(2) - ext.getDouble(0))
+        val h = abs(ext.getDouble(1) - ext.getDouble(3))
+        return min(0.9, w * h * 80.0)
+    }
+
+    private fun buildPhotonSubtitle(p: JSONObject): String {
+        val parts = listOfNotNull(
+            p.optString("city").takeIf { it.isNotBlank() },
+            p.optString("county").takeIf { it.isNotBlank() },
+            p.optString("state").takeIf { it.isNotBlank() },
+            p.optString("country").takeIf { it.isNotBlank() },
+        ).distinct()
+        val type = p.optString("osm_value").takeIf { it.isNotBlank() }
+        return buildString {
+            if (type != null) append(type)
+            if (parts.isNotEmpty()) {
+                if (isNotEmpty()) append(" · ")
+                append(parts.joinToString(", "))
+            }
+        }.ifBlank { p.optString("country") }
+    }
+
+    private fun haversineKm(lat1: Double, lon1: Double, lat2: Double, lon2: Double): Double {
+        val r = 6371.0
+        val dLat = Math.toRadians(lat2 - lat1)
+        val dLon = Math.toRadians(lon2 - lon1)
+        val a = sin(dLat / 2).let { it * it } +
+            cos(Math.toRadians(lat1)) * cos(Math.toRadians(lat2)) *
+            sin(dLon / 2).let { it * it }
+        return 2 * r * asin(min(1.0, sqrt(a)))
+    }
+
+    private data class ScoredPlace(
+        val place: MapPlace,
+        val type: String,
+        val importance: Double,
+        val nameMatch: String,
+        val houseNumber: String = "",
+    )
+}
+
+/** One [LatestOnly] ticket per search source and kind (live typing vs full search). */
+internal class SearchTickets {
+    private val map = java.util.concurrent.ConcurrentHashMap<String, LatestOnly>()
+    private fun of(key: String) = map.getOrPut(key) { LatestOnly() }
+    fun next(key: String): Int = of(key).next()
+    fun isLatest(key: String, ticket: Int): Boolean = of(key).isLatest(ticket)
+
+    companion object {
+        fun key(source: String, liveOnly: Boolean): String = source + if (liveOnly) "#live" else "#full"
+    }
+}

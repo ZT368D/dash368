@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="my368_title" translatable="false">My 368D screen</string>
+    <string name="my368_name" translatable="false">My 368D %1$d</string>
+    <string name="my368_screens" translatable="false">Which screen</string>
+    <string name="my368_screen" translatable="false">Screen %1$d</string>
+    <string name="my368_layout" translatable="false">Layout</string>
+    <string name="my368_layout_left" translatable="false">Map left</string>
+    <string name="my368_layout_dial" translatable="false">Speed dial</string>
+    <string name="my368_layout_centre" translatable="false">Map centre</string>
+    <string name="my368_layout_photo" translatable="false">Photo, no map</string>
+    <string name="my368_photo" translatable="false">Background photo</string>
+    <string name="my368_choose" translatable="false">Choose photo</string>
+    <string name="my368_change" translatable="false">Change photo</string>
+    <string name="my368_remove" translatable="false">Remove</string>
+    <string name="my368_dark" translatable="false">Darken photo</string>
+    <string name="my368_position" translatable="false">Move photo</string>
+    <string name="my368_logo" translatable="false">Logo</string>
+    <string name="my368_logo_own" translatable="false">My logo</string>
+    <string name="my368_logo_none" translatable="false">None</string>
+    <string name="my368_colour" translatable="false">Colour</string>
+    <string name="my368_boxes" translatable="false">Information boxes</string>
+    <string name="my368_box" translatable="false">Box %1$d shows</string>
+    <string name="my368_save" translatable="false">Save and use</string>
+    <string name="my368_saved" translatable="false">Saved. It is now your dash screen.</string>
+    <string name="my368_failed" translatable="false">Not saved: %1$s</string>
+    <string name="my368_picture_failed" translatable="false">That picture could not be opened. Try another one.</string>
+    <!-- Same order as My368Layout.READINGS. -->
+    <string-array name="my368_readings" translatable="false">
+        <item>Time</item><item>Next turn</item><item>Trip</item><item>Average speed</item><item>Top speed</item><item>Altitude</item>
+        <item>Phone battery</item><item>Outside temperature</item><item>Heading</item><item>RPM (needs OBD)</item>
+        <item>Coolant (needs OBD)</item><item>Bike battery (needs OBD)</item><item>Throttle (needs OBD)</item>
+    </string-array>
+</resources>

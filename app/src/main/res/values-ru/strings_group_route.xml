@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="grp_route_title">Маршрут группы</string>
+    <string name="grp_route_follow">Ехать по этому маршруту</string>
+    <string name="grp_route_share">Поделиться маршрутом</string>
+    <string name="grp_route_stop">Перестать делиться</string>
+    <string name="grp_route_newer">Есть более новый маршрут</string>
+    <string name="grp_route_consent">Маршрут и остановки, которыми ты делишься, видят остальные участники группы; они удаляются по окончании поездки.</string>
+    <string name="grp_route_none_saved">Сначала открой GPX в Карте, чтобы он появился в «Моих маршрутах».</string>
+    <string name="grp_route_wait">Подожди %1$d с, прежде чем снова менять маршрут.</string>
+    <string name="grp_route_failed">Не удалось поделиться маршрутом.</string>
+    <string name="grp_route_sent">Маршрут отправлен группе.</string>
+    <string name="grp_route_keep">Сохранить в «Мои маршруты»</string>
+    <string name="grp_route_kept">Сохранено в «Мои маршруты».</string>
+    <string name="grp_route_common_stop">Следующая остановка группы: %1$s</string>
+    <string name="grp_route_common_stop_at">Следующая остановка группы: %1$s · %2$s</string>
+    <string name="grp_route_trim_note">Отправляется без первых и последних 300 м.</string>
+    <string name="grp_route_trim_stops">Отправляется без первых и последних 300 м и без %1$d остановок на них.</string>
+    <string name="grp_evt_last">%1$s едет последним, %2$s позади</string>
+    <string name="grp_evt_behind_many">%1$d отстают, самый дальний в %2$s</string>
+</resources>

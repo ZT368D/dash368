@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="grp_route_title">Traseul grupului</string>
+    <string name="grp_route_follow">Urmează acest traseu</string>
+    <string name="grp_route_share">Partajează un traseu</string>
+    <string name="grp_route_stop">Oprește partajarea</string>
+    <string name="grp_route_newer">Există un traseu mai nou</string>
+    <string name="grp_route_consent">Traseul și opririle pe care le partajezi sunt văzute de ceilalți membri ai grupului și sunt șterse când se termină ieșirea.</string>
+    <string name="grp_route_none_saved">Deschide mai întâi un GPX în Hartă, ca să fie în „Traseele mele”.</string>
+    <string name="grp_route_wait">Așteaptă %1$d s înainte de a schimba din nou traseul.</string>
+    <string name="grp_route_failed">Traseul nu a putut fi partajat.</string>
+    <string name="grp_route_sent">Traseu partajat cu grupul.</string>
+    <string name="grp_route_keep">Salvează în Traseele mele</string>
+    <string name="grp_route_kept">Salvat în Traseele mele.</string>
+    <string name="grp_route_common_stop">Următoarea oprire a grupului: %1$s</string>
+    <string name="grp_route_common_stop_at">Următoarea oprire a grupului: %1$s · %2$s</string>
+    <string name="grp_route_trim_note">Se trimite fără primii și ultimii 300 m.</string>
+    <string name="grp_route_trim_stops">Se trimite fără primii și ultimii 300 m și fără cele %1$d opriri aflate acolo.</string>
+    <string name="grp_evt_last">%1$s merge ultimul, la %2$s</string>
+    <string name="grp_evt_behind_many">%1$d rămân în urmă, cel mai îndepărtat la %2$s</string>
+</resources>

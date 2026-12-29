@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="whats_new_title_30">Novidades da v3.0</string>
+    <string name="whats_new_body_30">👥 Saídas em grupo (em testes): cria uma saída com um código ou QR e vê no mapa onde está cada um. Android e iPhone estão no mesmo grupo, com rota e paragens partilhadas.\n\nAs saídas em grupo estão em testes. Conta-nos como correm: qualquer comentário ajuda.\n\n🗺️ Mapa e navegador próprios: navega no painel sem Android Auto, com indicações por voz, hora de chegada e áreas offline.\n\n🚨 Radares, troços e limites: avisos dos radares da tua rota, o limite da via e a tua média em direto dentro de um troço.\n\n📍 Rotas GPX com paragens: abre um GPX de qualquer app, com próxima paragem e aviso à chegada.\n\n🏠 A tua rota habitual: o mapa aprende no teu telemóvel os caminhos que repetes. As tuas viagens não são enviadas.\n\n📊 Dashboards e cores: o teu desenho também funciona com o mapa do RideScreen, e as cores da app podem combinar com a tua mota.\n\n🔌 Ligação Wi-Fi com a mota mais estável e vários encerramentos corrigidos.</string>
+</resources>

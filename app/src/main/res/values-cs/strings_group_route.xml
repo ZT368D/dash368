@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="grp_route_title">Trasa skupiny</string>
+    <string name="grp_route_follow">Jet po této trase</string>
+    <string name="grp_route_share">Sdílet trasu</string>
+    <string name="grp_route_stop">Přestat sdílet</string>
+    <string name="grp_route_newer">Je k dispozici novější trasa</string>
+    <string name="grp_route_consent">Trasu a zastávky, které sdílíš, vidí ostatní členové skupiny a po skončení vyjížďky se smažou.</string>
+    <string name="grp_route_none_saved">Nejdřív otevři GPX v Mapě, aby byl v „Moje trasy“.</string>
+    <string name="grp_route_wait">Počkej %1$d s, než trasu znovu změníš.</string>
+    <string name="grp_route_failed">Trasu se nepodařilo sdílet.</string>
+    <string name="grp_route_sent">Trasa sdílena se skupinou.</string>
+    <string name="grp_route_keep">Uložit do Mých tras</string>
+    <string name="grp_route_kept">Uloženo do Mých tras.</string>
+    <string name="grp_route_common_stop">Další zastávka skupiny: %1$s</string>
+    <string name="grp_route_common_stop_at">Další zastávka skupiny: %1$s · %2$s</string>
+    <string name="grp_route_trim_note">Odesílá se bez prvních a posledních 300 m.</string>
+    <string name="grp_route_trim_stops">Odesílá se bez prvních a posledních 300 m a bez %1$d zastávek v nich.</string>
+    <string name="grp_evt_last">%1$s jede poslední, %2$s za tebou</string>
+    <string name="grp_evt_behind_many">%1$d zůstávají vzadu, nejvzdálenější %2$s</string>
+</resources>

@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="whats_new_title_30">Nieuw in v3.0</string>
+    <string name="whats_new_body_30">👥 Groepsritten (in test): maak een rit met een code of QR en zie op de kaart waar iedereen is. Android en iPhone zitten in dezelfde groep, met gedeelde route en stops.\n\nGroepsritten zijn in test. Laat ons weten hoe het gaat: elke reactie helpt.\n\n🗺️ Eigen kaart en navigatie: navigeer op het dashboard zonder Android Auto, met gesproken afslagen, aankomsttijd en offlinegebieden.\n\n🚨 Flitsers, trajecten en limieten: waarschuwingen voor flitsers op je route, de maximumsnelheid van de weg en je live gemiddelde binnen een traject.\n\n📍 GPX-routes met stops: open een GPX vanuit elke app, met volgende stop en een melding bij aankomst.\n\n🏠 Je vaste route: de kaart leert op je telefoon de wegen die je herhaalt. Je ritten worden niet geüpload.\n\n📊 Dashboards en kleuren: je ontwerp werkt ook met de RideScreen-kaart, en de kleuren van de app kunnen bij je motor passen.\n\n🔌 Stabielere wifi-verbinding met de motor en meerdere crashes opgelost.</string>
+</resources>

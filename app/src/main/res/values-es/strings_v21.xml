@@ -1,0 +1,95 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="trips_logging_off">El registro de viajes está desactivado: los nuevos viajes no se guardan (ni cuentan para récords, trofeos o mantenimiento).</string>
+    <string name="trips_logging_enable">Activar</string>
+    <string name="trips_logging_enabled">Registro de viajes activado: tu próximo viaje se guardará</string>
+    <string name="conn_detail_need_nearby">Permite «Dispositivos cercanos»: Android Auto lo necesita para arrancar en el cuadro</string>
+    <string name="conn_detail_need_bt_on">Activa el Bluetooth: Android Auto lo necesita para arrancar en el cuadro</string>
+    <string name="conn_detail_wifi_off">El Wi‑Fi del móvil está apagado: actívalo para conectar</string>
+    <string name="conn_detail_bike_wifi_not_found">No encuentro el Wi‑Fi de la moto: enciéndela, pon el cuadro en la interfaz de screen mirroring (en la 125X, la 3) y vuelve a Conectar</string>
+    <string name="wifi_picker_hint">Si Android pregunta si conectar a %1$s, pulsa Conectar: es el Wi‑Fi de tu moto</string>
+    <string name="wifi_off_title">Activa el Wi‑Fi</string>
+    <string name="wifi_off_message">368D se conecta a la moto por Wi‑Fi y el del móvil está apagado. Actívalo (no hace falta conectarse a ninguna red) y la conexión seguirá sola.</string>
+    <string name="wifi_off_turn_on">Activar Wi‑Fi</string>
+    <string name="fuel_title">Gasolineras cerca</string>
+    <string name="fuel_pill">⛽ Gasolineras cerca (precio SP95)</string>
+    <string name="fuel_sort_price">Más baratas</string>
+    <string name="fuel_sort_distance">Más cercanas</string>
+    <string name="fuel_locating">Buscando dónde estás…</string>
+    <string name="fuel_loading">Consultando precios…</string>
+    <string name="fuel_no_location">Aún no hay ubicación: permite la ubicación a 368D y activa el GPS.</string>
+    <string name="fuel_offline">No se han podido consultar los precios. Revisa la conexión y vuelve a intentarlo.</string>
+    <string name="fuel_only_spain">De momento los precios solo están disponibles en España.</string>
+    <string name="fuel_none">No hay gasolineras con SP95 a menos de %1$d km.</string>
+    <string name="fuel_subtitle">Gasolina 95 · a menos de %1$d km · precios del Ministerio a las %2$s · toca para ir</string>
+    <string name="fuel_cheapest">la más barata</string>
+    <string name="help_pill">❓ Ayuda</string>
+    <string name="help_title">Ayuda</string>
+    <string name="help_guide">📖 Guía de instalación</string>
+    <string name="help_share_logs">📤 Compartir registros</string>
+    <string name="help_whats_new">✨ Novedades</string>
+    <string name="help_report">🐞 Informar de un problema</string>
+    <string name="park_photo_button">📸 Aparcar con foto</string>
+    <string name="park_photo_no_camera">No hay ninguna app de cámara disponible</string>
+    <string name="park_photo_saved">Aparcamiento guardado con foto</string>
+    <string name="parked_options_title">Tu moto</string>
+    <string name="parked_walk">🚶 Cómo llegar</string>
+    <string name="parked_view_photo">📷 Ver foto</string>
+    <string name="parked_add_photo">📸 Añadir foto</string>
+    <string name="parked_retake_photo">📸 Repetir foto</string>
+    <string name="parked_delete">🗑️ Olvidar este sitio</string>
+    <string name="whats_new_title_25">Novedades de la v2.5</string>
+    <string name="whats_new_title">Novedades de la v2.6.1</string>
+    <string name="whats_new_body">🪟 Diseños con ventana de Android Auto: un diseño .rsdash puede reservar un rectángulo donde se ve Android Auto, con tus datos alrededor. En el editor es la capa «Android Auto».
+
+🎵 Cortes de música con el ahorro del dashboard: Android Auto ya no se relanza cuando solo está en silencio. (en pruebas)
+
+🧠 Memoria: la app suelta las cachés de imágenes cuando el sistema lo pide. (en pruebas)
+
+🩹 Arreglado un cierre al salir el aviso de actualización o del punto de acceso con la pantalla ya cerrada.
+
+⏳ Pantalla de espera: «Esperando a Android Auto… N s», con una pista a los 30 s.</string>
+    <string name="whats_new_ok">Entendido</string>
+    <string name="whats_new_body_25">📊 Tu cuadro, a tu manera: 9 diseños nuevos, color de acento, tu foto de fondo y pantalla partida Android Auto + datos.\n\n⏱️ Cronómetro 0–60 y 0–100 km/h con cuenta atrás en el cuadro.\n\n🏍️ El viaje se graba aunque lleves el móvil en el bolsillo. Inclinación, fuerzas G y pulso en dashboards y vídeos, y un nuevo estilo de vídeo HUD.\n\n⌚ Bloquea la moto desde el reloj y actualiza la app del reloj desde el móvil.\n\n🔌 OBD: el kilometraje de la moto y el acelerador reescalado para llegar al 100 %.\n\n🏠 Menús nuevos: Inicio, Viajes, Moto y Ajustes (la Ayuda ahora está en Ajustes).\n\n☕ RideScreen AA es gratis, sin anuncios y lo hace una sola persona con tu ayuda. Si te acompaña, puedes apoyarlo aquí abajo.</string>
+    <string name="park_photo_need_camera">Permite la cámara para hacer la foto del aparcamiento</string>
+    <string name="fit_open">🎯 Ajustar la pantalla al cuadro (en directo)</string>
+    <string name="fit_open_hint">Flechas en el móvil y resultado en directo en la moto. Conecta primero para verlo en el cuadro.</string>
+    <string name="fit_title">Ajustar al cuadro</string>
+    <string name="fit_status_live">● En directo: mira el cuadro de la moto</string>
+    <string name="fit_status_offline">Sin conexión: puedes ajustar, pero conecta con la moto para verlo en directo.</string>
+    <string name="fit_how">En el cuadro verás un marco amarillo: es donde se dibuja Android Auto. Mueve cada borde con sus flechas hasta que la línea amarilla quede justo en el borde visible de la pantalla, en los cuatro lados. Mantén pulsada una flecha para ir más rápido.</string>
+    <string name="fit_margins_now">Arriba %1$d · abajo %2$d · izquierda %3$d · derecha %4$d px\nZona de Android Auto: %5$d × %6$d</string>
+    <string name="fit_step_fine">Fino (2 px)</string>
+    <string name="fit_step_coarse">Rápido (10 px)</string>
+    <string name="fit_mode_title">Cómo llenar el marco</string>
+    <string name="fit_mode_fill">Llenar</string>
+    <string name="fit_mode_fit">Imagen entera</string>
+    <string name="fit_mode_stretch">Estirar</string>
+    <string name="fit_mode_hint">Llenar: sin franjas negras, puede recortar un poco. Imagen entera: no recorta nada, con franjas negras. Estirar: lo llena todo, algo deformado. Se cambia en directo.</string>
+    <string name="fit_shape_title">Forma del panel para Android Auto</string>
+    <string name="fit_shape_manual">Manual: %1$d × %2$d. Android Auto organiza su pantalla para esta forma.</string>
+    <string name="fit_shape_off">Desactivado: Android Auto usa su forma estándar.</string>
+    <string name="fit_shape_auto_is">Automática: %1$d × %2$d (de tu moto).</string>
+    <string name="fit_shape_auto_unknown">Automática: aún no se conoce (conecta una vez).</string>
+    <string name="fit_shape_from_frame">= marco amarillo</string>
+    <string name="fit_shape_save">Guardar medida</string>
+    <string name="fit_shape_auto">Automática</string>
+    <string name="fit_shape_hint">Si después de encuadrar el mapa se ve recortado o aplastado, pulsa «= marco amarillo» para que Android Auto se dibuje justo a esa medida. También sirve para paneles verticales. Esto sí necesita reiniciar Android Auto.</string>
+    <string name="fit_shape_invalid">Escribe un ancho y un alto (16 o más)</string>
+    <string name="fit_shape_reconnect">La nueva forma se aplica al reiniciar Android Auto. ¿Reiniciar ahora? El cuadro se queda en negro unos segundos.</string>
+    <string name="fit_shape_reconnect_now">Reiniciar ahora</string>
+    <string name="fit_shape_reconnect_later">Más tarde</string>
+    <string name="fit_shape_saved_next">Guardado: se aplicará en la próxima conexión</string>
+    <string name="fit_undo">Deshacer</string>
+    <string name="fit_reset">Valores de la moto</string>
+    <string name="fit_done">Listo</string>
+    <string name="fit_more_options">Resolución, orientación y las páginas antiguas de márgenes: en Configuración → Pantalla y visualización ←</string>
+    <string name="bt_trigger_channel">Moto detectada</string>
+    <string name="bt_trigger_title">%1$s encendida</string>
+    <string name="bt_trigger_text">Toca para conectar con el cuadro</string>
+    <string name="mic_perm_title">Micrófono para los comandos de voz</string>
+    <string name="mic_perm_message">Para usar «Ok Google», el botón de voz del intercomunicador o el del reloj mientras estás conectado, 368D necesita el micrófono.\n\nElige «Mientras se usa la app». Con «Solo esta vez» o «Preguntar siempre», la voz puede dejar de funcionar a mitad del viaje.</string>
+    <string name="mic_perm_allow">Permitir</string>
+    <string name="mic_perm_settings">Abrir ajustes</string>
+    <string name="mic_perm_not_now">Ahora no</string>
+</resources>

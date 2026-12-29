@@ -1,0 +1,41 @@
+name: Build Dash368 APK
+on:
+  workflow_dispatch:
+  push:
+    branches: [main, dash368]
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+          cache: gradle
+      # Same key on every build, so a new APK installs over the old one. Safest is your own key in the
+      # DEBUG_KEYSTORE_B64 secret; without it a generated key is kept in this repository's build cache.
+      - uses: actions/cache@v4
+        with:
+          path: ~/.android/debug.keystore
+          key: dash368-signing-key
+      - name: Signing key
+        env:
+          KEYSTORE_B64: ${{ secrets.DEBUG_KEYSTORE_B64 }}
+        run: |
+          mkdir -p ~/.android
+          if [ -n "$KEYSTORE_B64" ]; then echo "$KEYSTORE_B64" | base64 -d > ~/.android/debug.keystore
+          elif [ ! -f ~/.android/debug.keystore ]; then
+            keytool -genkeypair -keystore ~/.android/debug.keystore -storetype JKS -alias androiddebugkey \
+              -storepass android -keypass android -keyalg RSA -keysize 2048 -validity 10000 -dname "CN=Dash368"
+          fi
+      - run: chmod +x gradlew
+      - run: ./gradlew :app:assembleGithubRelease -PappVersion=1.0 -PversionSuffix=.${{ github.run_number }}
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Dash368-APK
+          path: app/build/outputs/apk/github/release/*.apk
