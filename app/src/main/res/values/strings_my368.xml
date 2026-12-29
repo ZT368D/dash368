@@ -3,7 +3,7 @@
     <string name="my368_title" translatable="false">My 368D screen</string>
     <string name="my368_name" translatable="false">My 368D %1$d</string>
     <string name="my368_screen" translatable="false">Screen %1$d</string>
-    <string name="my368_edit" translatable="false">Change photo, colour, layout</string>
+    <string name="my368_edit" translatable="false">Edit screen</string>
     <string name="my368_layout" translatable="false">Layout</string>
     <string name="my368_layout_left" translatable="false">Map left</string>
     <string name="my368_layout_dial" translatable="false">Speed dial</string>
@@ -57,4 +57,9 @@
     <string name="s368_trips_sub" translatable="false">Your recorded rides</string>
     <string name="s368_all" translatable="false">All settings</string>
     <string name="s368_all_sub" translatable="false">Buttons, connection, map, privacy and more</string>
+    <string name="themes_title" translatable="false">Themes</string>
+    <string name="themes_current" translatable="false">Theme: %1$s</string>
+    <string name="themes_more" translatable="false">Get more</string>
+    <string name="themes_file" translatable="false">Add a file</string>
+    <string name="themes_in_use" translatable="false">%1$s  ✓ in use</string>
 </resources>

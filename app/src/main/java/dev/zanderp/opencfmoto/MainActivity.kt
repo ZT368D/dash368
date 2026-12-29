@@ -1650,7 +1650,7 @@ class MainActivity : AppCompatActivity() {
         }
         findViewById<View>(R.id.dash_card_options).setOnClickListener(open)
         renderMyScreens()
-        img.setOnClickListener { findViewById<View>(R.id.btn_my368).let { if (it.visibility == View.VISIBLE) it.performClick() } }
+        img.setOnClickListener { findViewById<View>(R.id.btn_my368).let { if (it.isEnabled) it.performClick() else ThemesActivity.open(this) } }
         card.visibility = View.VISIBLE
     }
 
@@ -1683,8 +1683,17 @@ class MainActivity : AppCompatActivity() {
             }
         }
         findViewById<View>(R.id.btn_my368).apply {
-            visibility = if (full) View.INVISIBLE else View.VISIBLE
-            setOnClickListener { My368Activity.open(context, if (current == 0) 1 else current) }
+            isEnabled = current != 0      // the full map and ready-made themes have nothing to edit here
+            alpha = if (isEnabled) 1f else 0.4f
+            setOnClickListener { My368Activity.open(context, current) }
+        }
+        val theme = if (full || current != 0) null else DashboardMode.activePack(this)?.let { DashPackUi.name(this, it) }
+            ?: getString(DashStyleSheet.designLabelRes(DashboardMode.design(this)))
+        findViewById<MaterialButton>(R.id.btn_themes).apply {
+            look(this, theme != null)
+            if (theme == null) setTextColor(RideColors.of(context, R.color.brand_orange))
+            text = if (theme == null) getString(R.string.themes_title) else getString(R.string.themes_current, theme)
+            setOnClickListener { ThemesActivity.open(context) }
         }
     }
 

@@ -311,6 +311,9 @@
             android:exported="false" />
         <!-- Design gallery: the dash packs published on ridescreen.app. -->
         <activity
+            android:name=".ThemesActivity"
+            android:exported="false" />
+        <activity
             android:name=".GoActivity"
             android:exported="false"
             android:windowSoftInputMode="stateVisible|adjustResize" />

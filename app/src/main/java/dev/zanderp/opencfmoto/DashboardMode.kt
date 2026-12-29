@@ -136,6 +136,7 @@ object DashboardMode {
         groupOwnDesign = GroupRide.active
         packMemo = null
         if (wanted) redress(ctx.applicationContext)
+        Dash368.showScreens(ctx)   // also from the gallery or an opened file, after "Full map"
     }
 
     /** The map (or Android Auto) is the whole dashboard: the built-in "full screen map" is in use, not an imported design. */

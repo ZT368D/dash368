@@ -74,9 +74,13 @@ internal object Dash368 {
         val id = My368Store.packId(slot)
         if (DashPackStore.get(ctx, id) == null) return false
         DashboardMode.setPack(ctx, id)
-        DashboardMode.setStartInDashboard(ctx, true)
-        DashboardMode.set(ctx, true)      // refused quietly while the bike isn't connected
         return true
+    }
+
+    /** A theme or screen was chosen: it is what the dash shows, now if the bike is connected and on every connect. */
+    fun showScreens(ctx: Context) {
+        DashboardMode.setStartInDashboard(ctx, true)
+        if (!DashboardMode.wanted) DashboardMode.set(ctx, true)      // refused quietly while the bike isn't connected
     }
 
     fun fullMapPicture(ctx: Context): android.graphics.Bitmap {

@@ -22,16 +22,15 @@ adb shell am start -W -n $P/$N.MainActivity; sleep 15
 adb shell input keyevent BACK; sleep 5; shot 1-home
 tap "Screen 2"; shot 2-screen2
 tap "Full map"; shot 3-fullmap
-tap "Screen 3"; tap "Change photo, colour, layout"; shot 4-editor
+tap "Screen 3"; tap "Edit screen"; shot 4-editor
 tap "Photo, no map"; tap "Done"; top; shot 5-after-done
-tap "Where to?"; shot 6-search
-adb shell input text "Petronas%sTwin%sTowers"; sleep 1; adb shell input keyevent 66; sleep 8; shot 7-results
-adb shell input keyevent BACK; sleep 1; adb shell input keyevent BACK; sleep 2
-adb shell am start -W -n $P/$N.MainActivity; sleep 3
-adb shell input tap 1000 200; sleep 4; shot 8-settings
-# the hand-over: opens the map app and must come back alone
-adb shell pm list packages | grep -E "maps|waze" | tee -a shots/taps.txt
-adb shell am start -W -n $P/$N.MainActivity; sleep 3
-adb shell am start -n $P/$N.NavHandOffActivity --ed lat 3.1579 --ed lon 101.7116 --es name KLCC; sleep 4; top; shot 9-maps; sleep 7; top; shot 9b-back
+tap "Themes"; sleep 6; shot 6-themes
+tap "Get more"; sleep 10; shot 7-gallery
+adb shell input keyevent BACK; sleep 3
+tap "368 Sport"; sleep 3; shot 8-home-theme
+tap "Full map"; shot 8b-fullmap
+# a theme file opened from another app
+adb push app/src/main/assets/dashpacks/grupo.rsdash /sdcard/Download/test.rsdash
+tap "Theme: 368 Sport"; tap "Themes"; tap "Add a file"; sleep 5; shot 9-file
 adb logcat -d -b crash > shots/crash.txt; adb logcat -d | grep -E "DASH368|MY368|\[NAV\]|FATAL|E AndroidRuntime" | tail -100 > shots/log.txt
 exit 0
